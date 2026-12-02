@@ -2,7 +2,7 @@ import { readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { agentTrace } from "@/lib/agents";
-import { siteConfig } from "@/lib/config";
+import { siteConfig, themeFromCookie } from "@/lib/config";
 import { fixtures } from "@/lib/classifier";
 import { adjacentCraft, craftFilters, craftStudies, filterCraft, getCraft } from "@/lib/craft";
 import { evalCases, summarize } from "@/lib/evals";
@@ -21,6 +21,13 @@ describe("site config", () => {
     if (!process.env.NEXT_PUBLIC_SITE_URL?.trim()) {
       expect(siteConfig.url).toBe(siteConfig.siteFallback);
     }
+  });
+
+  it("defaults to light unless the theme cookie is dark", () => {
+    expect(themeFromCookie(undefined)).toBe("light");
+    expect(themeFromCookie("")).toBe("light");
+    expect(themeFromCookie("light")).toBe("light");
+    expect(themeFromCookie("dark")).toBe("dark");
   });
 });
 

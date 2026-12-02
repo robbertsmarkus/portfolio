@@ -1,6 +1,6 @@
 # Markus Robberts
 
-Personal site for an operator and AI & solutions engineer. The public shell is a dark-first portfolio with a light theme, a liquid-glass hero, four operating examples, and three case studies.
+Personal site for an operator and AI & solutions engineer. The public shell opens in warm sand, with a dark theme, a liquid-glass hero, four operating examples, and three case studies.
 
 The first read is the commercial outcome. The engineering proof sits under "Under the hood" on each example: approval limits, a model cost bench, a multi-step recovery lab, and an on-device time tracker. Every example still runs on fixtures in the browser.
 
@@ -39,7 +39,7 @@ npm run dev
 
 Copy `.env.example` if you want the names local. Empty values keep the fallbacks in `src/lib/config.ts`.
 
-The theme choice is stored in a `theme` cookie so the first paint matches the last toggle.
+The theme choice is stored in a `theme` cookie so the first paint matches the last toggle. With no cookie, the site opens in light mode.
 
 ## Routes
 

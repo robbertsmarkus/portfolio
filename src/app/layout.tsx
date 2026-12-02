@@ -3,7 +3,7 @@ import { Geist, Geist_Mono, Newsreader } from "next/font/google";
 import { cookies } from "next/headers";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
-import { siteConfig } from "@/lib/config";
+import { siteConfig, themeFromCookie } from "@/lib/config";
 import "./globals.css";
 
 const geist = Geist({
@@ -45,7 +45,7 @@ export const metadata: Metadata = {
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const jar = await cookies();
-  const theme = jar.get("theme")?.value === "light" ? "light" : "dark";
+  const theme = themeFromCookie(jar.get("theme")?.value);
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Person",

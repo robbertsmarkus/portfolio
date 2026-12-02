@@ -6,6 +6,10 @@ function readPublic(value: string | undefined, fallback: string): string {
   return trimmed ? trimmed : fallback;
 }
 
+export function themeFromCookie(value: string | undefined): "light" | "dark" {
+  return value === "dark" ? "dark" : "light";
+}
+
 export const siteConfig = {
   name: "Markus Robberts",
   role: "AI & Solutions Engineer",

@@ -1,20 +1,35 @@
+"use client";
+
+import { useEffect, useRef } from "react";
 import { siteConfig } from "@/lib/config";
 import { LiquidGlass } from "@/components/liquid-glass";
 
-const dials = [
-  { label: "Sign-off", value: "Held", arc: "108 176", tone: "dial-amber" },
-  { label: "Cost", value: "Down", arc: "132 176", tone: "dial-teal" },
-  { label: "Screens", value: "Local", arc: "150 176", tone: "dial-plum" },
-];
-
 export function HomeHero() {
+  const motionRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const node = motionRef.current;
+    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (!node || media.matches) return;
+
+    const onScroll = () => {
+      const progress = Math.min(window.scrollY / 520, 1);
+      node.style.transform = `scale(${1 - progress * 0.035})`;
+      node.style.opacity = String(1 - progress * 0.28);
+    };
+
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   return (
-    <section className="relative isolate overflow-hidden">
-      <LiquidGlass />
-      <div className="hero-atmosphere pointer-events-none absolute inset-0" />
-      <div className="hero-scrim pointer-events-none absolute inset-0" />
-      <div className="relative z-10 mx-auto grid max-w-6xl items-end gap-10 px-5 pb-16 pt-14 sm:pb-24 sm:pt-20 lg:grid-cols-[minmax(0,1.15fr)_auto]">
-        <div>
+    <section className="sticky top-0 z-0">
+      <div ref={motionRef} className="relative isolate overflow-hidden pb-24 pt-14 sm:pb-32 sm:pt-20">
+        <LiquidGlass />
+        <div className="hero-atmosphere pointer-events-none absolute inset-0" />
+        <div className="hero-scrim pointer-events-none absolute inset-0" />
+        <div className="relative z-10 mx-auto max-w-6xl px-5">
           <p className="section-kicker text-cobalt">Portfolio</p>
           <h1 className="mt-4 font-serif text-[3.15rem] font-light leading-[0.92] tracking-[-0.03em] text-ink sm:text-7xl lg:text-8xl">
             Markus
@@ -34,20 +49,6 @@ export function HomeHero() {
               Book a Working Session
             </a>
           </div>
-        </div>
-        <div className="flex flex-wrap gap-3 sm:gap-5 lg:pb-2" aria-label="Signals">
-          {dials.map((dial) => (
-            <div key={dial.label} className="flex flex-col items-center gap-2">
-              <div className={`dial ${dial.tone}`}>
-                <svg viewBox="0 0 72 72" aria-hidden="true">
-                  <circle className="dial-track" cx="36" cy="36" r="28" />
-                  <circle className="dial-arc" cx="36" cy="36" r="28" strokeDasharray={dial.arc} />
-                </svg>
-                <span className="font-sans text-sm tabular-nums text-ink">{dial.value}</span>
-              </div>
-              <span className="text-xs text-muted">{dial.label}</span>
-            </div>
-          ))}
         </div>
       </div>
     </section>
