@@ -14,9 +14,9 @@ export const siteConfig = {
   name: "Markus Robberts",
   role: "AI & Solutions Engineer",
   positioning:
-    "Operator and AI & Solutions Engineer. I connect a commercial decision to a system that can run it: protected revenue, controlled cost, and a pace a team will keep.",
+    "A commercial operator who builds practical AI systems. They drive growth, remove manual bottlenecks, and stay safe in production.",
   description:
-    "Markus Robberts is an operator and AI & Solutions Engineer. He builds systems that protect revenue, control cost, and hold up in production.",
+    "Markus Robberts is a commercial operator who builds practical AI systems for growth, fewer manual bottlenecks, and work that stays safe in production.",
   url: readPublic(process.env.NEXT_PUBLIC_SITE_URL, SITE_FALLBACK),
   bookingUrl: readPublic(process.env.NEXT_PUBLIC_BOOKING_URL, BOOKING_FALLBACK),
   github: "https://github.com/robbertsmarkus",

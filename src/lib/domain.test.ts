@@ -10,6 +10,7 @@ import { fixtures } from "@/lib/classifier";
 import { adjacentCraft, craftFilters, craftStudies, filterCraft, getCraft } from "@/lib/craft";
 import { evalCases, summarize } from "@/lib/evals";
 import { defaultControls, evaluatePolicy, scenarioById } from "@/lib/policy";
+import { homeFlagships, homeImpact, homeProof } from "@/lib/home";
 import { getWork, workStudies } from "@/lib/work";
 
 const emDash = String.fromCharCode(0x2014);
@@ -116,6 +117,57 @@ describe("routes", () => {
     expect(adjacentCraft("agent-map-surface").next?.slug).toBe("eval-comparator");
     expect(adjacentCraft("timetracker-classifier").next).toBeUndefined();
     expect(adjacentCraft("approval-queue").next?.slug).toBe("timetracker-classifier");
+  });
+});
+
+describe("homepage narrative", () => {
+  const homepageFiles = [
+    "src/app/page.tsx",
+    "src/components/home-hero.tsx",
+    "src/components/home-overview.tsx",
+    "src/components/home-impact.tsx",
+    "src/components/home-work.tsx",
+    "src/components/session-cta.tsx",
+    "src/lib/home.ts",
+  ];
+
+  it("keeps five sheets and links each example to a real route", () => {
+    expect(homeProof).toHaveLength(3);
+    expect(homeImpact).toHaveLength(4);
+    expect(homeFlagships.map((item) => item.href)).toEqual([
+      "/craft/approval-queue",
+      "/craft/eval-comparator",
+      "/work/agent-map",
+      "/work/timetracker",
+    ]);
+    for (const item of homeFlagships) {
+      const slug = item.href.split("/").at(-1) ?? "";
+      if (item.href.startsWith("/craft/")) expect(getCraft(slug)?.slug).toBe(slug);
+      else expect(getWork(slug)?.slug).toBe(slug);
+    }
+    const page = readFileSync(path.join(process.cwd(), "src/app/page.tsx"), "utf8");
+    expect(page).toContain('id="overview"');
+    expect(page).toContain('id="why-ai"');
+    expect(page).toContain('id="work"');
+    expect(page).not.toContain("CraftGrid");
+    expect(page).not.toContain("Thesis");
+    const craft = readFileSync(path.join(process.cwd(), "src/app/craft/page.tsx"), "utf8");
+    expect(craft).toContain("CraftBrowser");
+    expect(craftStudies).toHaveLength(4);
+  });
+
+  it("keeps lab jargon off the homepage", () => {
+    const banned = [/postgres/i, /sonnet/i, /haiku/i, /keychain/i, /northline supply co/i];
+    const problems: string[] = [];
+    for (const file of homepageFiles) {
+      const text = readFileSync(path.join(process.cwd(), file), "utf8");
+      for (const pattern of banned) {
+        if (pattern.test(text)) problems.push(`${file} matches ${pattern}`);
+      }
+    }
+    expect(problems).toEqual([]);
+    expect(siteConfig.positioning.toLowerCase()).not.toContain("postgres");
+    expect(siteConfig.availability).toBe("Available for roles · Nashville, TN");
   });
 });
 

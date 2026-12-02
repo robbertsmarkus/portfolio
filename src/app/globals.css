@@ -60,6 +60,7 @@ html[data-theme="light"] {
 html {
   background: var(--canvas);
   color: var(--ink);
+  scroll-behavior: smooth;
   transition: background-color 180ms linear, color 180ms linear;
 }
 
