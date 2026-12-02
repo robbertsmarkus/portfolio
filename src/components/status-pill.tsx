@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
-import type { GateStatus } from "@/lib/approvals";
+import type { GateStatus } from "@/lib/policy";
 
 const styles: Record<GateStatus, { className: string; label: string }> = {
   pending: { className: "pill pill-amber", label: "Pending" },

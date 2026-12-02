@@ -5,9 +5,14 @@ export function WorkGrid() {
   return (
     <div className="mt-8 grid gap-4 md:grid-cols-3">
       {workStudies.map((study) => (
-        <article key={study.slug} className="glass-card flex h-full flex-col p-5">
+        <article
+          key={study.slug}
+          className={`glass-card wash flex h-full flex-col p-5 ${
+            study.slug === "timetracker" ? "wash-plum" : study.slug === "personal-platform" ? "wash-teal" : "wash-slate"
+          }`}
+        >
           <p className="section-kicker">{study.year}</p>
-          <h3 className="mt-3 text-xl font-medium tracking-tight text-ink">
+          <h3 className="relative mt-3 font-serif text-2xl font-light tracking-[-0.02em] text-ink">
             <Link href={`/work/${study.slug}`} className="hover:text-cobalt">
               {study.title}
             </Link>
@@ -24,7 +29,7 @@ export function WorkGrid() {
       ))}
       <article className="flex h-full flex-col rounded-3xl border border-dashed border-line p-5 md:col-span-3">
         <p className="pill pill-amber w-fit">In progress</p>
-        <h3 className="mt-4 text-xl font-medium tracking-tight text-ink">{signalDesk.title}</h3>
+        <h3 className="mt-4 font-serif text-2xl font-light tracking-[-0.02em] text-ink">{signalDesk.title}</h3>
         <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted">{signalDesk.summary}</p>
       </article>
     </div>

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { craftFilters, filterCraft, type CraftFilter } from "@/lib/craft";
+import { craftFilterLabel, craftFilters, filterCraft, type CraftFilter } from "@/lib/craft";
 import { CraftGrid } from "@/components/craft-card";
 import { cx } from "@/lib/utils";
 
@@ -34,7 +34,7 @@ export function CraftBrowser() {
                   <motion.span layoutId="craft-filter" className="absolute inset-0 rounded-full bg-ink" />
                 )
               ) : null}
-              <span className={cx("relative z-10", active && "text-[var(--solid-ink)]")}>{item}</span>
+              <span className={cx("relative z-10", active && "text-[var(--solid-ink)]")}>{craftFilterLabel[item]}</span>
             </button>
           );
         })}

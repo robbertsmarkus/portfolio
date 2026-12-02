@@ -3,42 +3,45 @@
 :root,
 html[data-theme="dark"] {
   color-scheme: dark;
-  --canvas: #090a0c;
-  --ink: #f4f4f5;
-  --muted: #c8c9d0;
-  --faint: #aeb0b8;
-  --line: rgba(255, 255, 255, 0.1);
-  --glass: rgba(16, 17, 20, 0.78);
-  --cobalt: #9ec1ff;
-  --cyan: #8fd4e8;
-  --emerald: #5ee0a4;
-  --amber: #f0c27a;
-  --coral: #ff9b90;
+  --canvas: #111317;
+  --card: #181b20;
+  --ink: #f4f1ea;
+  --muted: #a9a59d;
+  --faint: #8e8a82;
+  --line: rgba(255, 255, 255, 0.08);
+  --glass: rgba(24, 27, 32, 0.78);
+  --cobalt: #c9d6e5;
+  --cyan: #9ec4c4;
+  --emerald: #9dceb8;
+  --amber: #e4b98a;
+  --coral: #e7a89c;
   --sheen: rgba(255, 255, 255, 0.06);
-  --solid: #f4f4f5;
-  --solid-ink: #090a0c;
+  --solid: #f4f1ea;
+  --solid-ink: #111317;
 }
 
 html[data-theme="light"] {
   color-scheme: light;
-  --canvas: #f3f2ef;
-  --ink: #16171a;
-  --muted: #3f424a;
-  --faint: #565860;
-  --line: rgba(22, 23, 26, 0.12);
-  --glass: rgba(255, 255, 255, 0.82);
-  --cobalt: #1e4fa8;
-  --cyan: #0f5f73;
-  --emerald: #0a6a3d;
-  --amber: #8a5a00;
-  --coral: #b42318;
+  --canvas: #f7f3ec;
+  --card: #fffdf9;
+  --ink: #1c1916;
+  --muted: #5e594f;
+  --faint: #6f6a60;
+  --line: rgba(28, 25, 22, 0.12);
+  --glass: rgba(255, 253, 249, 0.88);
+  --cobalt: #2c4a6e;
+  --cyan: #1f5c62;
+  --emerald: #1f6b4a;
+  --amber: #8a5a12;
+  --coral: #9c3b32;
   --sheen: rgba(255, 255, 255, 0.9);
-  --solid: #16171a;
-  --solid-ink: #f4f4f5;
+  --solid: #1c1916;
+  --solid-ink: #f7f3ec;
 }
 
 @theme inline {
   --color-canvas: var(--canvas);
+  --color-card: var(--card);
   --color-ink: var(--ink);
   --color-muted: var(--muted);
   --color-faint: var(--faint);
@@ -51,6 +54,7 @@ html[data-theme="light"] {
   --color-coral: var(--coral);
   --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+  --font-serif: var(--font-newsreader), ui-serif, Georgia, serif;
 }
 
 html {
@@ -61,13 +65,20 @@ html {
 
 body {
   min-height: 100%;
+  overflow-x: clip;
   background-color: var(--canvas);
   background-image:
-    radial-gradient(1000px 420px at 0% -10%, color-mix(in oklab, var(--cobalt) 10%, transparent), transparent 55%),
-    radial-gradient(820px 380px at 100% 0%, color-mix(in oklab, var(--emerald) 7%, transparent), transparent 50%);
+    radial-gradient(920px 460px at 88% -8%, rgba(56, 78, 104, 0.28), transparent 62%),
+    radial-gradient(680px 380px at 0% 18%, rgba(43, 29, 59, 0.18), transparent 58%);
   background-repeat: no-repeat;
   font-family: var(--font-sans);
   text-rendering: optimizeLegibility;
+}
+
+html[data-theme="light"] body {
+  background-image:
+    radial-gradient(860px 420px at 90% -10%, rgba(196, 176, 150, 0.35), transparent 60%),
+    radial-gradient(640px 360px at 0% 12%, rgba(176, 196, 188, 0.28), transparent 58%);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -95,11 +106,60 @@ body {
 }
 
 .glass-card {
-  background: var(--glass);
+  position: relative;
+  background: var(--card);
   border: 1px solid var(--line);
-  border-radius: 1.25rem;
+  border-radius: 1.5rem;
   box-shadow: inset 0 1px 0 var(--sheen);
-  backdrop-filter: blur(18px);
+  overflow: hidden;
+}
+
+.wash::before {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(85% 58% at 50% -8%, var(--wash, transparent), transparent 68%);
+}
+
+.wash > * {
+  position: relative;
+}
+
+html[data-theme="light"] .wash::before {
+  opacity: 0.55;
+}
+
+.wash-amber {
+  --wash: #563426;
+}
+
+.wash-teal {
+  --wash: #133b36;
+}
+
+.wash-slate {
+  --wash: #3a6288;
+}
+
+.wash-plum {
+  --wash: #2b1d3b;
+}
+
+html[data-theme="light"] .wash-amber {
+  --wash: #f0d2bc;
+}
+
+html[data-theme="light"] .wash-teal {
+  --wash: #cfe3dc;
+}
+
+html[data-theme="light"] .wash-slate {
+  --wash: #d5e0ea;
+}
+
+html[data-theme="light"] .wash-plum {
+  --wash: #e4d7ea;
 }
 
 .btn {
@@ -134,7 +194,8 @@ body {
 .btn-ghost {
   border-color: var(--line);
   color: var(--ink);
-  background: color-mix(in oklab, var(--glass) 88%, transparent);
+  background: color-mix(in oklab, var(--ink) 8%, transparent);
+  backdrop-filter: blur(12px);
 }
 
 .btn-ghost:hover {
@@ -282,18 +343,35 @@ button:disabled,
 
 .liquid-fallback {
   background:
-    radial-gradient(68% 58% at 82% 42%, color-mix(in oklab, var(--cobalt) 28%, transparent), transparent 70%),
-    radial-gradient(48% 42% at 18% 78%, color-mix(in oklab, var(--cyan) 16%, transparent), transparent 68%),
-    radial-gradient(36% 36% at 62% 18%, color-mix(in oklab, var(--emerald) 10%, transparent), transparent 70%),
-    var(--canvas);
+    radial-gradient(72% 68% at 78% 28%, #384e68, transparent 64%),
+    radial-gradient(58% 52% at 24% 78%, #1d2a3a, transparent 70%),
+    #111317;
+}
+
+html[data-theme="light"] .liquid-fallback {
+  background:
+    radial-gradient(72% 68% at 78% 28%, #d7e1ea, transparent 64%),
+    radial-gradient(58% 52% at 18% 80%, #eadfd2, transparent 70%),
+    #f7f3ec;
+}
+
+.hero-atmosphere {
+  background:
+    radial-gradient(62% 78% at 82% 24%, rgba(56, 78, 104, 0.72), transparent 68%),
+    radial-gradient(48% 56% at 18% 88%, rgba(29, 42, 58, 0.55), transparent 70%);
+}
+
+html[data-theme="light"] .hero-atmosphere {
+  background:
+    radial-gradient(62% 78% at 84% 18%, rgba(176, 194, 210, 0.55), transparent 68%),
+    radial-gradient(46% 50% at 10% 90%, rgba(214, 196, 172, 0.45), transparent 70%);
 }
 
 .hero-scrim {
   background: linear-gradient(
     180deg,
-    color-mix(in oklab, var(--canvas) 88%, transparent) 0%,
-    color-mix(in oklab, var(--canvas) 74%, transparent) 42%,
-    color-mix(in oklab, var(--canvas) 55%, transparent) 100%
+    color-mix(in oklab, var(--canvas) 18%, transparent) 0%,
+    color-mix(in oklab, var(--canvas) 42%, transparent) 100%
   );
 }
 
@@ -301,11 +379,33 @@ button:disabled,
   .hero-scrim {
     background: linear-gradient(
       90deg,
-      color-mix(in oklab, var(--canvas) 92%, transparent) 0%,
-      color-mix(in oklab, var(--canvas) 80%, transparent) 34%,
-      color-mix(in oklab, var(--canvas) 22%, transparent) 68%,
-      color-mix(in oklab, var(--canvas) 10%, transparent) 100%
+      color-mix(in oklab, var(--canvas) 78%, transparent) 0%,
+      color-mix(in oklab, var(--canvas) 42%, transparent) 46%,
+      color-mix(in oklab, var(--canvas) 8%, transparent) 100%
     );
+  }
+}
+
+.sheet {
+  position: relative;
+  z-index: 10;
+  margin-top: -2.5rem;
+  border-top: 1px solid var(--line);
+  border-top-left-radius: 32px;
+  border-top-right-radius: 32px;
+  background: var(--canvas);
+  box-shadow: 0 -18px 50px rgba(0, 0, 0, 0.08);
+}
+
+html[data-theme="dark"] .sheet {
+  box-shadow: 0 -24px 60px rgba(0, 0, 0, 0.45);
+}
+
+@media (min-width: 768px) {
+  .sheet {
+    margin-top: -3rem;
+    border-top-left-radius: 44px;
+    border-top-right-radius: 44px;
   }
 }
 
@@ -331,4 +431,61 @@ summary::-webkit-details-marker {
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--faint);
+}
+
+.field {
+  width: 100%;
+  border-radius: 0.75rem;
+  border: 1px solid var(--line);
+  background: color-mix(in oklab, var(--canvas) 70%, transparent);
+  color: var(--ink);
+  padding: 0.45rem 0.7rem;
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.lab-range {
+  width: 100%;
+  height: 0.35rem;
+  border-radius: 999px;
+  appearance: none;
+  background: color-mix(in oklab, var(--ink) 16%, transparent);
+}
+
+.lab-range::-webkit-slider-thumb {
+  appearance: none;
+  width: 1.05rem;
+  height: 1.05rem;
+  border-radius: 999px;
+  border: 2px solid var(--card);
+  background: var(--ink);
+  box-shadow: 0 0 0 4px color-mix(in oklab, var(--ink) 10%, transparent);
+}
+
+.lab-range::-moz-range-thumb {
+  width: 1.05rem;
+  height: 1.05rem;
+  border: 2px solid var(--card);
+  border-radius: 999px;
+  background: var(--ink);
+}
+
+.meter {
+  height: 0.4rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--ink) 10%, transparent);
+}
+
+.meter > span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--emerald);
+  box-shadow: 0 0 14px color-mix(in oklab, var(--emerald) 45%, transparent);
+}
+
+.meter > span.is-cobalt {
+  background: var(--cobalt);
+  box-shadow: none;
 }

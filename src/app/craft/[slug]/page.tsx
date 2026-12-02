@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { ComponentType } from "react";
 import { HowItWorks } from "@/components/how-it-works";
+import { StudyNav } from "@/components/study-nav";
 import { AgentMapSurface } from "@/components/studies/agent-map-surface";
 import { ApprovalQueue } from "@/components/studies/approval-queue";
 import { EvalComparator } from "@/components/studies/eval-comparator";
@@ -39,19 +40,30 @@ export default async function CraftStudyPage({ params }: { params: Promise<{ slu
   if (!Sandbox) notFound();
 
   return (
-    <article className="mx-auto max-w-6xl px-5 py-14 sm:py-20">
+    <article className="mx-auto min-w-0 max-w-6xl overflow-x-clip px-5 py-14 sm:py-20">
       <Link href="/craft" className="text-sm text-cobalt">
-        All craft
+        All examples
       </Link>
       <p className="section-kicker mt-6">
-        {study.date} · {study.categories.join(" / ")}
+        {study.date} · {study.outcome}
       </p>
-      <h1 className="mt-3 max-w-3xl text-4xl font-medium tracking-[-0.03em] text-ink sm:text-5xl">{study.title}</h1>
+      <h1 className="mt-3 max-w-3xl font-serif text-4xl font-light tracking-[-0.03em] text-ink sm:text-5xl">{study.title}</h1>
       <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">{study.summary}</p>
-      <div className="glass-card mt-8 min-w-0 p-4 sm:p-6">
+      <p className="section-kicker mt-8">Try it</p>
+      <div
+        className={`glass-card wash mt-3 min-w-0 p-4 sm:p-6 ${
+          {
+            "approval-queue": "wash-amber",
+            "eval-comparator": "wash-teal",
+            "agent-map-surface": "wash-slate",
+            "timetracker-classifier": "wash-plum",
+          }[study.slug] ?? ""
+        }`}
+      >
         <Sandbox mode="full" />
       </div>
       <HowItWorks notes={study.notes} />
+      <StudyNav slug={study.slug} />
     </article>
   );
 }

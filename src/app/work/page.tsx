@@ -4,7 +4,7 @@ import { SectionIntro } from "@/components/ui";
 
 export const metadata: Metadata = {
   title: "Work",
-  description: "Case studies on multi-agent control, on-device classification, and the personal platform.",
+  description: "Case studies on coordinated operations, on-device time tracking, and a product shell teams can adopt.",
 };
 
 export default function WorkIndexPage() {
@@ -13,7 +13,7 @@ export default function WorkIndexPage() {
       <SectionIntro
         kicker="Selected systems"
         title="Work"
-        body="Three writeups. The lab next door is where the same ideas can be clicked."
+        body="Three systems. The commercial problem comes first. The same ideas can be tried in the examples."
       />
       <WorkGrid />
     </div>

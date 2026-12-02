@@ -21,7 +21,7 @@ export function Stat({
   return (
     <div className="min-w-0 rounded-xl border border-line bg-canvas/45 px-3 py-2">
       <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-faint">{label}</p>
-      <p className={cx("mt-1 font-mono text-base tabular-nums leading-none", tones[tone])}>{value}</p>
+      <p className={cx("mt-1 font-sans text-lg tabular-nums leading-none", tones[tone])}>{value}</p>
     </div>
   );
 }
@@ -44,7 +44,7 @@ export function SectionIntro({
   return (
     <div className="max-w-2xl">
       <p className="section-kicker">{kicker}</p>
-      <h2 id={id} className="mt-3 text-3xl font-medium tracking-[-0.03em] text-ink sm:text-4xl">
+      <h2 id={id} className="mt-3 font-serif text-3xl font-light tracking-[-0.03em] text-ink sm:text-4xl">
         {title}
       </h2>
       <p className="mt-3 text-base leading-relaxed text-muted">{body}</p>

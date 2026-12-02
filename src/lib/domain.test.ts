@@ -2,17 +2,19 @@ import { readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { agentTrace } from "@/lib/agents";
-import { approvalQueue, canDecide, initialStatus, nextStatus } from "@/lib/approvals";
-import { siteConfig } from "@/lib/config";
+import { siteConfig, themeFromCookie } from "@/lib/config";
 import { fixtures } from "@/lib/classifier";
-import { craftFilters, craftStudies, filterCraft, getCraft } from "@/lib/craft";
+import { adjacentCraft, craftFilters, craftStudies, filterCraft, getCraft } from "@/lib/craft";
 import { evalCases, summarize } from "@/lib/evals";
+import { defaultControls, evaluatePolicy, scenarioById } from "@/lib/policy";
 import { getWork, workStudies } from "@/lib/work";
+
+const emDash = String.fromCharCode(0x2014);
 
 describe("site config", () => {
   it("uses the public fallbacks when env vars are empty", () => {
     expect(siteConfig.bookingFallback).toBe("https://calendar.app.google/RNH2sCRmV5oj3M1UA");
-    expect(siteConfig.siteFallback).toBe("https://themarkusrobberts.com");
+    expect(siteConfig.siteFallback).toBe("https://themarkusrobberts.xyz");
     if (!process.env.NEXT_PUBLIC_BOOKING_URL?.trim()) {
       expect(siteConfig.bookingUrl).toBe(siteConfig.bookingFallback);
     }
@@ -20,37 +22,42 @@ describe("site config", () => {
       expect(siteConfig.url).toBe(siteConfig.siteFallback);
     }
   });
+
+  it("defaults to light unless the theme cookie is dark", () => {
+    expect(themeFromCookie(undefined)).toBe("light");
+    expect(themeFromCookie("")).toBe("light");
+    expect(themeFromCookie("light")).toBe("light");
+    expect(themeFromCookie("dark")).toBe("dark");
+  });
 });
 
 describe("eval fixture", () => {
-  it("scores 25 cases with a stable Sonnet and Haiku gap", () => {
-    expect(evalCases).toHaveLength(25);
+  it("scores 12 cases with a stable Sonnet, Haiku, and hybrid gap", () => {
+    expect(evalCases).toHaveLength(12);
     const sonnet = summarize("sonnet");
     const haiku = summarize("haiku");
-    expect(sonnet.passed).toBe(24);
-    expect(sonnet.passRate).toBeCloseTo(0.96);
-    expect(sonnet.p50).toBe(1980);
-    expect(sonnet.p95).toBe(2900);
-    expect(haiku.passed).toBe(21);
-    expect(haiku.p50).toBe(540);
-    expect(haiku.p95).toBe(880);
+    const hybrid = summarize("hybrid");
+    expect(sonnet.passed).toBe(9);
+    expect(sonnet.p50).toBe(1410);
+    expect(sonnet.p95).toBe(1680);
+    expect(haiku.passed).toBe(7);
+    expect(haiku.p95).toBe(420);
     expect(haiku.p95).toBeLessThan(sonnet.p95);
     expect(haiku.cost).toBeLessThan(sonnet.cost);
-    expect(sonnet.byCategory.reduce((sum, row) => sum + row.total, 0)).toBe(25);
+    expect(hybrid.passed).toBe(11);
+    expect(hybrid.cost).toBeLessThan(sonnet.cost);
+    expect(hybrid.cost).toBeGreaterThan(haiku.cost);
+    expect(sonnet.byCategory.reduce((sum, row) => sum + row.total, 0)).toBe(12);
   });
 });
 
 describe("approval gate", () => {
-  it("blocks the customer export and records a single decision", () => {
-    const blocked = approvalQueue.find((item) => item.id === "export");
-    expect(blocked?.blocked).toBe(true);
-    if (!blocked) throw new Error("missing export fixture");
-    expect(initialStatus(blocked)).toBe("blocked");
-    expect(canDecide("blocked", "approve")).toBe(false);
-    expect(nextStatus("blocked", "approve")).toBe("blocked");
-    expect(nextStatus("pending", "approve")).toBe("approved");
-    expect(nextStatus("pending", "reject")).toBe("rejected");
-    expect(nextStatus("approved", "reject")).toBe("approved");
+  it("blocks a sensitive refund under the default policy", () => {
+    const refund = scenarioById("refund");
+    const evaluation = evaluatePolicy(refund, defaultControls, refund.payload);
+    expect(evaluation.verdict).toBe("block");
+    expect(evaluation.redactedKeys).toContain("customerEmail");
+    expect(evaluation.loggedPayload.customerEmail).toBe("[redacted]");
   });
 });
 
@@ -64,8 +71,13 @@ describe("routes", () => {
       if (filter === "All") expect(filterCraft(filter)).toHaveLength(craftStudies.length);
       else expect(filterCraft(filter).length).toBeGreaterThan(0);
     }
-    expect(agentTrace.at(-1)?.agent).toBe("gate");
+    expect(agentTrace.at(-1)?.node).toBe("gate");
+    expect(fixtures).toHaveLength(6);
     expect(fixtures.every((fixture) => fixture.summary.length > 40)).toBe(true);
+    expect(adjacentCraft("agent-map-surface").previous).toBeUndefined();
+    expect(adjacentCraft("agent-map-surface").next?.slug).toBe("eval-comparator");
+    expect(adjacentCraft("timetracker-classifier").next).toBeUndefined();
+    expect(adjacentCraft("approval-queue").next?.slug).toBe("timetracker-classifier");
   });
 });
 
@@ -74,9 +86,9 @@ describe("copy guard", () => {
     const files = walk(path.join(process.cwd(), "src")).concat(path.join(process.cwd(), "README.md"));
     const problems: string[] = [];
     for (const file of files) {
-      if (file.endsWith(".test.ts")) continue;
       const text = readFileSync(file, "utf8");
-      if (text.includes("—")) problems.push(`${file} contains an em dash`);
+      if (text.includes(emDash)) problems.push(`${file} contains an em dash`);
+      if (file.endsWith(".test.ts")) continue;
       if (/delmonte/i.test(text)) problems.push(`${file} names Delmonte`);
       if (/proud as punch/i.test(text)) problems.push(`${file} names Proud as Punch`);
       if (/\bvisas?\b/i.test(text)) problems.push(`${file} mentions a visa`);
