@@ -1,31 +1,10 @@
-"use client";
-
-import { useEffect, useRef } from "react";
 import { siteConfig } from "@/lib/config";
 import { LiquidGlass } from "@/components/liquid-glass";
 
 export function HomeHero() {
-  const motionRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const node = motionRef.current;
-    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (!node || media.matches) return;
-
-    const onScroll = () => {
-      const progress = Math.min(window.scrollY / 520, 1);
-      node.style.transform = `scale(${1 - progress * 0.035})`;
-      node.style.opacity = String(1 - progress * 0.28);
-    };
-
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
   return (
-    <section className="sticky top-0 z-0">
-      <div ref={motionRef} className="relative isolate overflow-hidden pb-24 pt-14 sm:pb-32 sm:pt-20">
+    <section data-sheet className="hero-layer">
+      <div data-sheet-face className="relative isolate overflow-hidden pb-24 pt-14 sm:pb-32 sm:pt-20">
         <LiquidGlass />
         <div className="hero-atmosphere pointer-events-none absolute inset-0" />
         <div className="hero-scrim pointer-events-none absolute inset-0" />

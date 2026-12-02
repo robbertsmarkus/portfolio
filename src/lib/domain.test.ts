@@ -2,7 +2,10 @@ import { readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { agentTrace } from "@/lib/agents";
+import sitemap from "@/app/sitemap";
+import robots from "@/app/robots";
 import { siteConfig, themeFromCookie } from "@/lib/config";
+import { navLabPath, navLabRobots } from "@/lib/nav-lab";
 import { fixtures } from "@/lib/classifier";
 import { adjacentCraft, craftFilters, craftStudies, filterCraft, getCraft } from "@/lib/craft";
 import { evalCases, summarize } from "@/lib/evals";
@@ -28,6 +31,23 @@ describe("site config", () => {
     expect(themeFromCookie("")).toBe("light");
     expect(themeFromCookie("light")).toBe("light");
     expect(themeFromCookie("dark")).toBe("dark");
+  });
+
+  it("offers roles, not a contract line", () => {
+    expect(siteConfig.availability).toBe("Available for roles · Nashville, TN");
+    expect(siteConfig.availability.toLowerCase()).not.toContain("fractional");
+  });
+});
+
+describe("nav lab visibility", () => {
+  it("stays out of the index and the sitemap", () => {
+    expect(navLabPath).toBe("/nav-lab");
+    expect(navLabRobots.index).toBe(false);
+    const urls = sitemap().map((entry) => entry.url);
+    expect(urls.some((url) => url.includes(navLabPath))).toBe(false);
+    const rules = robots().rules;
+    const rule = Array.isArray(rules) ? rules[0] : rules;
+    expect(rule?.disallow).toBe(navLabPath);
   });
 });
 
@@ -89,6 +109,7 @@ describe("copy guard", () => {
       const text = readFileSync(file, "utf8");
       if (text.includes(emDash)) problems.push(`${file} contains an em dash`);
       if (file.endsWith(".test.ts")) continue;
+      if (/fractional/i.test(text)) problems.push(`${file} still says fractional`);
       if (/delmonte/i.test(text)) problems.push(`${file} names Delmonte`);
       if (/proud as punch/i.test(text)) problems.push(`${file} names Proud as Punch`);
       if (/\bvisas?\b/i.test(text)) problems.push(`${file} mentions a visa`);
