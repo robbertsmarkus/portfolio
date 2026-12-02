@@ -50,7 +50,7 @@ export function SiteHeader() {
   const item = "relative z-10 flex h-10 items-center justify-center rounded-full px-2 text-sm text-ink";
 
   return (
-    <header className="pointer-events-none fixed inset-x-0 top-0 z-40">
+    <header className="site-header">
       <a
         href="#content"
         className="pointer-events-auto sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-50 focus:rounded-full focus:bg-ink focus:px-3 focus:py-2 focus:text-canvas"
@@ -62,7 +62,7 @@ export function SiteHeader() {
           href={capsuleHomeHref}
           aria-label="Markus Robberts, home"
           aria-current={path === "/" ? "page" : undefined}
-          className="pointer-events-auto relative z-10 shrink-0 font-serif text-lg font-light tracking-tight text-ink"
+          className="wordmark-pill pointer-events-auto relative z-10 shrink-0 rounded-full border border-line bg-card/70 px-3 py-1.5 font-serif text-lg font-light tracking-tight text-ink"
         >
           <span className="sm:hidden">MR</span>
           <span className="hidden sm:inline">Markus Robberts</span>
@@ -72,7 +72,7 @@ export function SiteHeader() {
           aria-label="Primary"
           onMouseLeave={() => setHot(routeIndex)}
           className={cx(
-            "pointer-events-auto rounded-full border border-line bg-card/75 p-1 shadow-[0_8px_24px_rgba(0,0,0,0.05)] backdrop-blur-xl transition-[transform,box-shadow] duration-200",
+            "capsule-nav pointer-events-auto rounded-full border border-line bg-card/70 p-1 shadow-[0_8px_24px_rgba(0,0,0,0.05)] transition-[transform,box-shadow] duration-200",
             lifted && "shadow-[0_18px_40px_rgba(0,0,0,0.14)] lg:translate-y-1",
           )}
         >

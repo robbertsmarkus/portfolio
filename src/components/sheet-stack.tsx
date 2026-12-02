@@ -25,7 +25,8 @@ export function SheetStack({ children }: { children: ReactNode }) {
           return;
         }
         const height = sheet.offsetHeight;
-        const top = height <= visible ? HEADER : viewport - height;
+        const stick = index === 0 ? 0 : HEADER;
+        const top = height <= visible ? stick : viewport - height;
         sheet.style.position = "sticky";
         sheet.style.top = `${top}px`;
       });

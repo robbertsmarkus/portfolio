@@ -65,7 +65,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     <html lang="en" data-theme={theme} className={`${geist.variable} ${geistMono.variable} ${newsreader.variable}`}>
       <body className="font-sans antialiased">
         <SiteHeader />
-        <main id="content" className="pt-16">{children}</main>
+        <main id="content">{children}</main>
         <SiteFooter />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       </body>
