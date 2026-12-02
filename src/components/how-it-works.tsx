@@ -3,7 +3,10 @@ import type { CraftNote } from "@/lib/craft";
 export function HowItWorks({ notes }: { notes: CraftNote[] }) {
   return (
     <div className="mt-12 min-w-0">
-      <h2 className="text-xl font-medium tracking-tight text-ink">How it works</h2>
+      <h2 className="text-xl font-medium tracking-tight text-ink">Under the hood</h2>
+      <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted">
+        Architecture, tradeoffs, and the ways it fails. This is the proof for a technical reader.
+      </p>
       <div className="mt-4 border-y border-line">
         {notes.map((note) => (
           <details key={note.title} className="group border-b border-line last:border-b-0">

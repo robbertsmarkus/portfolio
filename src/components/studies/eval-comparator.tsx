@@ -17,10 +17,10 @@ import {
 import { cx, formatMs, formatPercent, formatUsd } from "@/lib/utils";
 
 const categoryLabel: Record<EvalCategory, string> = {
-  tools: "Tool selection",
-  json: "JSON extraction",
-  guardrail: "Guardrail refusal",
-  routing: "Latency routing",
+  tools: "Choosing the right action",
+  json: "Reading the record correctly",
+  guardrail: "Refusing an unsafe request",
+  routing: "Fast enough for the job",
 };
 
 const models: ModelId[] = ["sonnet", "haiku", "hybrid"];
@@ -67,7 +67,7 @@ export function EvalComparator({ mode = "full" }: { mode?: "mini" | "full" }) {
   if (mode === "mini") {
     return (
       <div className="space-y-3">
-        <FixtureNote>12 fixture cases</FixtureNote>
+        <FixtureNote>12 business scenarios</FixtureNote>
         <div className="flex flex-wrap gap-1.5" role="group" aria-label="Model">
           {models.map((id) => (
             <button
@@ -85,7 +85,7 @@ export function EvalComparator({ mode = "full" }: { mode?: "mini" | "full" }) {
           ))}
         </div>
         <p className="text-xs leading-relaxed text-muted">
-          {formatPercent(summary.passRate)} pass · p95 {formatMs(summary.p95)} · {formatUsd(summary.costPerThousand)} / 1k
+          {formatPercent(summary.passRate)} accurate · {formatUsd(summary.costPerThousand)} per 1,000 runs
         </p>
       </div>
     );
@@ -98,7 +98,7 @@ export function EvalComparator({ mode = "full" }: { mode?: "mini" | "full" }) {
   return (
     <div className="min-w-0 space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <FixtureNote>Fixture bench · no model call</FixtureNote>
+        <FixtureNote>Sample company · no live model spend</FixtureNote>
         <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-faint">R resets</p>
       </div>
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -119,13 +119,13 @@ export function EvalComparator({ mode = "full" }: { mode?: "mini" | "full" }) {
           ))}
         </div>
         <button type="button" className="btn btn-solid btn-sm" onClick={runSuite} disabled={running}>
-          {running ? "Running" : "Run eval suite"}
+          {running ? "Running" : "Run comparison"}
         </button>
       </div>
       <div>
         <div className="flex items-baseline justify-between gap-3 text-xs text-muted">
           <span>
-            {cursor}/{evalCases.length} cases scored
+            {cursor}/{evalCases.length} scenarios scored
           </span>
           <span className="font-mono tabular-nums">{progress}%</span>
         </div>
@@ -135,12 +135,12 @@ export function EvalComparator({ mode = "full" }: { mode?: "mini" | "full" }) {
       </div>
       <dl className="grid grid-cols-2 gap-2 sm:grid-cols-3">
         <Stat label="Accuracy" value={cursor === 0 ? "idle" : formatPercent(summary.passRate)} tone="emerald" />
-        <Stat label="p95 latency" value={cursor === 0 ? "idle" : formatMs(summary.p95)} tone="cobalt" />
-        <Stat label="Cost delta / 1k" value={cursor === 0 ? "idle" : formatUsd(delta)} tone={delta < 0 ? "emerald" : "ink"} />
+        <Stat label="Typical slow reply" value={cursor === 0 ? "idle" : formatMs(summary.p95)} tone="cobalt" />
+        <Stat label="Cost vs. careful model" value={cursor === 0 ? "idle" : formatUsd(delta)} tone={delta < 0 ? "emerald" : "ink"} />
       </dl>
       <p className="text-sm leading-relaxed text-muted">
-        {MODEL_LABEL[model]} on the revealed prefix. Cost delta is against Sonnet at the fixture rate, per 1,000 runs.
-        {model === "hybrid" ? " Routing adds 18ms and keeps the token price of the chosen seat." : null}
+        {MODEL_LABEL[model]}. Cost is per 1,000 runs against the careful model. Routine work can move to the faster
+        option. The cases that protect the business stay on the stronger one.
       </p>
       <div className="space-y-3">
         {summary.byCategory.map((row) => (
@@ -156,6 +156,13 @@ export function EvalComparator({ mode = "full" }: { mode?: "mini" | "full" }) {
             </div>
           </div>
         ))}
+      </div>
+      <div>
+        <h3 className="text-sm font-medium text-ink">Technical detail</h3>
+        <p className="mt-1 text-sm leading-relaxed text-muted">
+          Per-scenario pass or fail, speed, tokens, and cost. A miss shows the expected result beside what came back.
+          {model === "hybrid" ? " Routing adds 18ms and keeps the price of the model it chose." : null}
+        </p>
       </div>
       <div className="grid min-w-0 gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)]">
         <div className="min-w-0 overflow-x-auto rounded-2xl border border-line">

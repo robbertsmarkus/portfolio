@@ -20,9 +20,9 @@ import {
 import { cx, formatMs } from "@/lib/utils";
 
 const faultLabel: Record<Fault, string> = {
-  none: "Nominal",
-  "mcp-timeout": "MCP timeout",
-  guardrail: "Guardrail block",
+  none: "Normal day",
+  "mcp-timeout": "Service timeout",
+  guardrail: "Safety stop",
 };
 
 const previewIds: NodeId[] = ["coordinator", "catalog", "postgres", "gate"];
@@ -76,7 +76,7 @@ export function AgentMapSurface({ mode = "full" }: { mode?: "mini" | "full" }) {
     const preview = nodeById(selected);
     return (
       <div className="space-y-3">
-        <FixtureNote>Tap a node</FixtureNote>
+        <FixtureNote>Tap a step</FixtureNote>
         <div className="grid grid-cols-2 gap-1.5">
           {previewIds.map((id) => {
             const item = nodeById(id);
@@ -105,11 +105,11 @@ export function AgentMapSurface({ mode = "full" }: { mode?: "mini" | "full" }) {
   return (
     <div className="min-w-0 space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <FixtureNote>Northline Supply Co. · fixture trace · no network</FixtureNote>
+        <FixtureNote>Northline Supply Co. · sample run · nothing is sent</FixtureNote>
         <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-faint">R resets</p>
       </div>
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex flex-wrap gap-2" role="group" aria-label="Failure injection">
+        <div className="flex flex-wrap gap-2" role="group" aria-label="What if">
           {(Object.keys(faultLabel) as Fault[]).map((id) => (
             <button
               key={id}
@@ -126,7 +126,7 @@ export function AgentMapSurface({ mode = "full" }: { mode?: "mini" | "full" }) {
           ))}
         </div>
         <span className="font-mono text-[11px] tabular-nums text-muted">
-          {formatMs(totalLatency(fault, cursor))} in view
+          {formatMs(totalLatency(fault, cursor))} so far
         </span>
       </div>
       <div className="grid min-w-0 gap-5 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)]">
@@ -172,7 +172,7 @@ export function AgentMapSurface({ mode = "full" }: { mode?: "mini" | "full" }) {
             })}
           </div>
           <p className="mt-2 text-center font-mono text-[10px] uppercase tracking-[0.14em] text-faint">
-            Coordinator delegates · connectors are allowlisted · the gate holds the send
+            Lookup, then a draft, then a person. A stall or a safety stop recovers without sending.
           </p>
         </div>
         <div className="min-w-0 space-y-4">
@@ -197,13 +197,14 @@ export function AgentMapSurface({ mode = "full" }: { mode?: "mini" | "full" }) {
                 </div>
                 <p className="text-sm text-ink">{step.title}</p>
                 <p className="text-sm leading-relaxed text-muted">{step.context}</p>
-                <p className="font-mono text-[11px] text-cobalt">Handoff · {step.handoff}</p>
+                <p className="font-mono text-[11px] text-cobalt">Passed to · {step.handoff}</p>
+                <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-faint">Technical detail</p>
                 <pre className="max-w-full overflow-x-auto whitespace-pre-wrap break-all rounded-xl border border-line bg-canvas/60 p-3 font-mono text-[11px] leading-relaxed text-ink">
                   {JSON.stringify(step.payload, null, 2)}
                 </pre>
               </div>
             ) : (
-              <p className="mt-4 text-sm text-muted">Not reached in this prefix.</p>
+              <p className="mt-4 text-sm text-muted">Not reached yet in this run.</p>
             )}
           </div>
           <div>

@@ -25,16 +25,16 @@ export type WorkStudy = {
 export const workStudies: WorkStudy[] = [
   {
     slug: "agent-map",
-    title: "Multi-agent control surface",
-    eyebrow: "MCP automation",
+    title: "Coordinated work, with a person at the send",
+    eyebrow: "Operations",
     year: "2026",
     summary:
-      "A supervisor, scoped workers, and a person at the write path. Neon holds the run. Notion mirrors the queue. launchd only wakes the loop.",
+      "Specialized steps do the lookup and the draft. Anything that leaves the company waits for a person, and the decision is kept.",
     stack: ["Neon Postgres", "Notion mirror", "launchd", "MCP", "Approval gates"],
-    metric: { label: "External writes", value: "Parked at a gate" },
+    metric: { label: "Outbound actions", value: "Held for sign-off" },
     relatedCraft: {
       href: "/craft/agent-map-surface",
-      label: "Open the agent map lab",
+      label: "Try the operating example",
     },
     sections: [
       {
@@ -88,16 +88,16 @@ export const workStudies: WorkStudy[] = [
   },
   {
     slug: "timetracker",
-    title: "On-device context classifier",
-    eyebrow: "macOS Swift",
+    title: "Time tracking people will leave running",
+    eyebrow: "On device",
     year: "2026",
     summary:
-      "A menu-bar path that classifies focus from the frontmost app and window title. Capture stays on the machine. The model is a last hop, not the default.",
+      "Routine work is classified on the machine. Sensitive windows are dropped. A model is asked only when the day is ambiguous.",
     stack: ["Swift", "SwiftUI", "NSWorkspace", "SQLite", "Keychain", "XCTest"],
-    metric: { label: "Window titles", value: "Stay on device" },
+    metric: { label: "Screen contents", value: "Stay on the device" },
     relatedCraft: {
       href: "/craft/timetracker-classifier",
-      label: "Replay the classifier fixtures",
+      label: "Try the sample day",
     },
     sections: [
       {
@@ -140,13 +140,13 @@ export const workStudies: WorkStudy[] = [
   },
   {
     slug: "personal-platform",
-    title: "Personal platform",
-    eyebrow: "App Router",
+    title: "A product shell teams can adopt",
+    eyebrow: "Product",
     year: "2026",
     summary:
-      "The signed-in product stack behind this public shell: strict TypeScript, Neon Postgres, Drizzle, passkeys with TOTP, and theme tokens that do not fork the components.",
+      "The same system in two weights: a public site anyone can read, and a signed-in core for accounts and records. Light and dark share one design.",
     stack: ["Next.js", "TypeScript", "Neon Postgres", "Drizzle", "Passkeys", "Vitest"],
-    metric: { label: "Theme", value: "Tokens, both modes" },
+    metric: { label: "Theme", value: "One system, both modes" },
     sections: [
       {
         heading: "A public shell and a signed-in core",
@@ -191,7 +191,7 @@ export const workStudies: WorkStudy[] = [
 export const signalDesk = {
   title: "SignalDesk",
   summary:
-    "In progress. A desk for signals that should reach a person, and a quiet bin for the ones that should not. The writeup waits on a boring eval set.",
+    "In progress. A desk that surfaces the few signals a person should see, and keeps the rest quiet.",
 };
 
 export function getWork(slug: string): WorkStudy | undefined {

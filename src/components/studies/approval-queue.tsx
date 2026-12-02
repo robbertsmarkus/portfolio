@@ -42,17 +42,17 @@ export function DigestGate() {
   return (
     <div className="space-y-3">
       <div className="flex items-start justify-between gap-3">
-        <FixtureNote>Approval gate</FixtureNote>
+        <FixtureNote>Refund hold</FixtureNote>
         <StatusPill status={status} />
       </div>
       <div>
         <p className="text-sm font-medium text-ink">{scenario.title}</p>
         <p className="mt-1 text-xs leading-relaxed text-muted">
-          Blast ${snapshot.evaluation.blastUsd}. Ceiling ${digestControls.thresholdUsd}. Sign-off on.
+          ${snapshot.evaluation.blastUsd} at stake. Limit ${digestControls.thresholdUsd}. A person must sign.
         </p>
       </div>
-      <p className="rounded-xl border border-line bg-canvas/40 px-3 py-2 font-mono text-[11px] leading-relaxed text-amber">
-        {snapshot.evaluation.reasons[0]}
+      <p className="rounded-xl border border-line bg-canvas/40 px-3 py-2 text-xs leading-relaxed text-muted">
+        {plainLead(snapshot.evaluation.verdict)}
       </p>
       <div className="flex flex-wrap gap-2">
         <button
@@ -111,7 +111,7 @@ export function ApprovalQueue({ mode = "full" }: { mode?: "mini" | "full" }) {
     const mini = evaluatePolicy(scenario, defaultControls, scenario.payload);
     return (
       <div className="space-y-3">
-        <FixtureNote>Policy engine</FixtureNote>
+        <FixtureNote>Three sample actions</FixtureNote>
         <div className="flex flex-wrap gap-1.5">
           {scenarios.map((item) => (
             <button
@@ -129,7 +129,7 @@ export function ApprovalQueue({ mode = "full" }: { mode?: "mini" | "full" }) {
           ))}
         </div>
         <p className="text-xs leading-relaxed text-muted">
-          <VerdictPill verdict={mini.verdict} /> <span className="ml-2">{mini.reasons[0]}</span>
+          <VerdictPill verdict={mini.verdict} /> <span className="ml-2">{plainLead(mini.verdict)}</span>
         </p>
       </div>
     );
@@ -143,7 +143,7 @@ export function ApprovalQueue({ mode = "full" }: { mode?: "mini" | "full" }) {
   return (
     <div className="min-w-0 space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <FixtureNote>Northline Supply Co. · synthetic policy · no network</FixtureNote>
+        <FixtureNote>Northline Supply Co. · sample only · nothing is sent</FixtureNote>
         <div className="flex items-center gap-3">
           <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-faint">R resets</p>
           <button type="button" className="btn btn-ghost btn-sm" onClick={reset}>
@@ -175,29 +175,33 @@ export function ApprovalQueue({ mode = "full" }: { mode?: "mini" | "full" }) {
       <div className="rounded-2xl border border-line bg-canvas/40 p-4" aria-live="polite">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="min-w-0">
-            <p className="text-base font-medium text-ink">{scenario.tool}</p>
+            <p className="text-base font-medium text-ink">{scenario.title}</p>
             <p className="mt-1 text-sm leading-relaxed text-muted">{scenario.summary}</p>
           </div>
           <VerdictPill verdict={snapshot.evaluation.verdict} />
         </div>
-        <p className="mt-3 font-mono text-[11px] text-amber">
-          Blast ${snapshot.evaluation.blastUsd} · ceiling ${controls.thresholdUsd}
+        <p className="mt-3 text-sm leading-relaxed text-ink">{plainLead(snapshot.evaluation.verdict)}</p>
+        <p className="mt-2 font-mono text-[11px] text-amber">
+          ${snapshot.evaluation.blastUsd} at stake · limit ${controls.thresholdUsd}
         </p>
-        <ul className="mt-2 space-y-1">
-          {snapshot.evaluation.reasons.map((reason) => (
-            <li key={reason} className="text-sm leading-relaxed text-muted">
-              {reason}
-            </li>
-          ))}
-        </ul>
+        <details className="mt-3">
+          <summary className="cursor-pointer text-sm text-cobalt">Technical detail</summary>
+          <ul className="mt-2 space-y-1">
+            {snapshot.evaluation.reasons.map((reason) => (
+              <li key={reason} className="text-sm leading-relaxed text-muted">
+                {reason}
+              </li>
+            ))}
+          </ul>
+        </details>
       </div>
 
       <div className="grid gap-4 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
         <div className="min-w-0 space-y-3 rounded-2xl border border-line p-4">
-          <h3 className="text-sm font-medium text-ink">Live policy</h3>
+          <h3 className="text-sm font-medium text-ink">Decision rules</h3>
           <label className="block">
             <span className="flex items-baseline justify-between gap-3 text-sm text-ink">
-              Unattended ceiling
+              Dollar limit before sign-off
               <span className="font-mono text-xs tabular-nums text-cobalt">${controls.thresholdUsd}</span>
             </span>
             <input
@@ -210,7 +214,7 @@ export function ApprovalQueue({ mode = "full" }: { mode?: "mini" | "full" }) {
               aria-valuemin={0}
               aria-valuemax={3000}
               aria-valuenow={controls.thresholdUsd}
-              aria-label="Unattended ceiling in dollars"
+              aria-label="Dollar limit before sign-off"
               onChange={(event) =>
                 setControls((prev) => ({ ...prev, thresholdUsd: Number(event.target.value) }))
               }
@@ -222,22 +226,23 @@ export function ApprovalQueue({ mode = "full" }: { mode?: "mini" | "full" }) {
             onClick={() => setControls((prev) => ({ ...prev, requireHuman: !prev.requireHuman }))}
           />
           <Toggle
-            label="Strict secret and PII redaction"
+            label="Block if private data is still included"
             pressed={controls.strictRedaction}
             onClick={() => setControls((prev) => ({ ...prev, strictRedaction: !prev.strictRedaction }))}
           />
         </div>
 
         <div className="min-w-0 space-y-3 rounded-2xl border border-line p-4">
-          <h3 className="text-sm font-medium text-ink">Tool call</h3>
+          <h3 className="text-sm font-medium text-ink">What would be sent</h3>
           <PayloadFields scenarioId={scenarioId} draft={draft} onChange={setDraft} />
+          <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-faint">Technical trace</p>
           <pre className="max-w-full overflow-x-auto whitespace-pre-wrap break-all rounded-xl border border-line bg-canvas/60 p-3 font-mono text-[11px] leading-relaxed text-ink">
             {JSON.stringify({ tool: scenario.tool, arguments: snapshot.evaluation.loggedPayload }, null, 2)}
           </pre>
           <DiffLines lines={lines} />
           <div className="flex flex-wrap gap-2">
             <button type="button" className="btn btn-ghost btn-sm" disabled={!dirty} onClick={applyEdit}>
-              Edit payload
+              Apply edit
             </button>
             <button
               type="button"
@@ -260,7 +265,7 @@ export function ApprovalQueue({ mode = "full" }: { mode?: "mini" | "full" }) {
       </div>
 
       <div>
-        <h3 className="text-sm font-medium text-ink">Trace</h3>
+        <h3 className="text-sm font-medium text-ink">Decision log</h3>
         <ol className="mt-3 space-y-2">
           {snapshot.steps.map((step, index) => (
             <li key={step.id} className="rounded-xl border border-line px-3 py-2">
@@ -347,7 +352,7 @@ function PayloadFields({
 
   return (
     <div className="grid gap-2 sm:grid-cols-2">
-      <Field label="Destinations">
+      <Field label="Partners to notify">
         <input
           className="field"
           type="number"
@@ -357,7 +362,7 @@ function PayloadFields({
           onChange={(event) => setNumber("destinations", event.target.value)}
         />
       </Field>
-      <Field label="Signing secret">
+      <Field label="Secret in the request">
         <input
           className="field"
           type="text"
@@ -390,6 +395,12 @@ function Toggle({ label, pressed, onClick }: { label: string; pressed: boolean; 
       <span className={pressed ? "pill pill-emerald" : "pill"}>{pressed ? "On" : "Off"}</span>
     </button>
   );
+}
+
+function plainLead(verdict: Verdict): string {
+  if (verdict === "block") return "Stopped. Revenue or customer trust is at risk.";
+  if (verdict === "pause") return "Held for a person before anything is sent.";
+  return "Clear to proceed inside the current rules.";
 }
 
 function VerdictPill({ verdict }: { verdict: Verdict }) {
@@ -454,7 +465,7 @@ function ReceiptPanel({
   if (!receipt && liveVerdict !== "block") {
     return (
       <div className="rounded-2xl border border-dashed border-line px-4 py-3 text-sm text-muted">
-        No receipt yet. A pause waits for approve or reject. A pass can still be confirmed.
+        No receipt yet. A hold waits for approve or reject. A clear action can still be confirmed.
       </div>
     );
   }
@@ -462,8 +473,8 @@ function ReceiptPanel({
   if (!receipt) {
     return (
       <div className="rounded-2xl border border-coral/40 bg-coral/10 p-4">
-        <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-coral">System receipt · live block</p>
-        <p className="mt-2 text-sm text-ink">The tool did not run. {liveReasons[0]}</p>
+        <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-coral">Audit receipt · blocked</p>
+        <p className="mt-2 text-sm text-ink">Nothing was sent. {liveReasons[0]}</p>
       </div>
     );
   }
@@ -471,7 +482,7 @@ function ReceiptPanel({
   return (
     <div className="min-w-0 rounded-2xl border border-line bg-canvas/40 p-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-cobalt">Decision receipt</p>
+        <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-cobalt">Audit receipt · technical trace</p>
         {stale ? <span className="pill pill-amber">Stale</span> : <span className="pill pill-emerald">Current</span>}
       </div>
       <pre className="mt-3 max-w-full overflow-x-auto whitespace-pre-wrap break-all font-mono text-[11px] leading-relaxed text-ink">
@@ -495,7 +506,7 @@ function ReceiptPanel({
       </pre>
       {stale ? (
         <p className="mt-2 text-xs leading-relaxed text-muted">
-          Live policy no longer matches this receipt. Current verdict: {liveVerdict}. Decide again to replace it.
+          The rules changed after this receipt. Current result: {liveVerdict}. Decide again to replace it.
         </p>
       ) : null}
     </div>

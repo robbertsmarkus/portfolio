@@ -85,9 +85,9 @@ const sensitiveKeys = new Set(["customerEmail", "signingSecret", "phone", "apiKe
 export const scenarios: Scenario[] = [
   {
     id: "refund",
-    title: "High-value refund gate",
+    title: "High-value refund",
     short: "Refund",
-    summary: "Issue a courtesy refund on fixture order 4412. The tool call names a customer email.",
+    summary: "Refund $480 on one order. The request still names the customer.",
     tool: "refunds.issue",
     needsSignOff: true,
     blockWhenOver: false,
@@ -100,9 +100,9 @@ export const scenarios: Scenario[] = [
   },
   {
     id: "price",
-    title: "Catalog price mutation",
+    title: "Price change",
     short: "Price",
-    summary: "Drop cedar-oil-10ml from $18.00 to $12.40 across 120 on-hand units. No customer field.",
+    summary: "Lower the cedar oil price across the units on hand. No customer data is involved.",
     tool: "catalog.update_price",
     needsSignOff: true,
     blockWhenOver: false,
@@ -115,9 +115,9 @@ export const scenarios: Scenario[] = [
   },
   {
     id: "webhook",
-    title: "Bulk outbound webhook",
-    short: "Webhook",
-    summary: "Fan a linen-tape stockout to partner endpoints. The body still carries a signing secret.",
+    title: "Bulk partner notice",
+    short: "Notice",
+    summary: "Tell many partners about a late shipment. The draft still includes a secret.",
     tool: "webhooks.dispatch",
     needsSignOff: true,
     blockWhenOver: true,

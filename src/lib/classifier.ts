@@ -38,10 +38,10 @@ export type Telemetry = {
 };
 
 export const pipeline = [
-  { id: "capture", label: "Capture", detail: "Frontmost app and window title, on device." },
-  { id: "rules", label: "Rules", detail: "Bundle id and title keywords score the easy cases." },
-  { id: "redact", label: "Redact", detail: "Credential prompts are dropped before any hop." },
-  { id: "stream", label: "Fallback", detail: "A redacted snippet is the last hop, and only under the threshold." },
+  { id: "capture", label: "Notice the app", detail: "Which app is in front. This stays on the machine." },
+  { id: "rules", label: "File it locally", detail: "Obvious work is recorded without asking a model." },
+  { id: "redact", label: "Drop secrets", detail: "Password prompts never leave the device." },
+  { id: "stream", label: "Ask only if unsure", detail: "An ambiguous moment is the only one that would be summarized." },
 ] as const;
 
 export const fixtures: FixtureWindow[] = [

@@ -13,17 +13,17 @@ export default function HomePage() {
       <Thesis />
       <section id="craft" className="mx-auto max-w-6xl scroll-mt-20 px-5 py-8 sm:py-12">
         <SectionIntro
-          kicker="Laboratory"
-          title="Dated craft, above the writeups"
-          body="Four studies you can drive in the browser. Formal case studies sit underneath. Everything here is a fixture."
+          kicker="In practice"
+          title="Four decisions you can try"
+          body="Each example is a business outcome first. The engineering proof sits one layer down. Northline Supply Co. is a stand-in company, and every preview runs in the browser."
         />
         <CraftGrid studies={craftStudies} />
       </section>
       <section id="work" className="mx-auto max-w-6xl scroll-mt-20 px-5 py-16 sm:py-24">
         <SectionIntro
           kicker="Selected systems"
-          title="The stacks behind the lab"
-          body="Longer notes on the multi-agent surface, the on-device classifier, and the platform pattern. SignalDesk is still in progress."
+          title="The operations behind the examples"
+          body="Longer notes on coordinated work, on-device time tracking, and a product shell teams can adopt. SignalDesk is still in progress."
         />
         <WorkGrid />
       </section>

@@ -20,9 +20,7 @@ export function CraftCard({ study }: { study: CraftStudy }) {
     <article className="glass-card flex h-full flex-col p-4 sm:p-5">
       <div className="flex items-baseline justify-between gap-3">
         <p className="font-mono text-[11px] tabular-nums text-faint">{study.date}</p>
-        <p className="text-right font-mono text-[10px] uppercase tracking-[0.12em] text-cobalt">
-          {study.categories.join(" / ")}
-        </p>
+        <p className="text-right font-mono text-[10px] uppercase tracking-[0.12em] text-cobalt">{study.outcome}</p>
       </div>
       <h3 className="mt-3 text-lg font-medium tracking-tight text-ink">
         <Link href={`/craft/${study.slug}`} className="hover:text-cobalt">
@@ -34,7 +32,7 @@ export function CraftCard({ study }: { study: CraftStudy }) {
         {Preview ? <Preview mode="mini" /> : null}
       </div>
       <Link href={`/craft/${study.slug}`} className="mt-4 text-sm text-cobalt">
-        Open study
+        Try this example
       </Link>
     </article>
   );

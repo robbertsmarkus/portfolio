@@ -20,7 +20,7 @@ export function HomeHero() {
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
           <a className="btn btn-solid" href="#craft">
-            Explore Craft
+            See the examples
           </a>
           <a className="btn btn-ghost" href={siteConfig.bookingUrl} target="_blank" rel="noreferrer noopener">
             Book a Working Session

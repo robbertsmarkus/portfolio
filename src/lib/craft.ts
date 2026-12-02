@@ -14,17 +14,27 @@ export type CraftStudy = {
   date: string;
   title: string;
   summary: string;
+  outcome: string;
   categories: CraftCategory[];
   notes: CraftNote[];
+};
+
+export const craftFilterLabel: Record<CraftFilter, string> = {
+  All: "All",
+  Agents: "Oversight",
+  Evals: "Cost",
+  Native: "On device",
+  "UI Craft": "Interface",
 };
 
 export const craftStudies: CraftStudy[] = [
   {
     slug: "agent-map-surface",
     date: "2026.11",
-    title: "Multi-Agent Topology",
+    title: "Clear ownership when the work is split",
     summary:
-      "A coordinator, three specialists, Postgres, Notion, and GitHub connectors, then an approval checkpoint. Replay the run, or inject a timeout or a block.",
+      "See a weekly operations note move from lookup, to draft, to a person. Then stall a downstream service, or trip a safety rule, and watch the recovery.",
+    outcome: "Accountability",
     categories: ["Agents", "UI Craft"],
     notes: [
       {
@@ -61,9 +71,10 @@ export const craftStudies: CraftStudy[] = [
   {
     slug: "eval-comparator",
     date: "2026.11",
-    title: "Eval Harness Model Bench",
+    title: "Prove the quality, then cut the cost",
     summary:
-      "Twelve Northline Supply Co. cases for tool choice, JSON extraction, guardrail refusal, and latency routing. Sonnet, Haiku, or a hybrid router. The suite replays in the browser.",
+      "Twelve Northline Supply Co. scenarios. Compare a careful model, a faster one, and a route that sends routine work to the cheaper option without dropping accuracy.",
+    outcome: "Cost and quality",
     categories: ["Evals"],
     notes: [
       {
@@ -99,9 +110,10 @@ export const craftStudies: CraftStudy[] = [
   {
     slug: "approval-queue",
     date: "2026.11",
-    title: "Approval Gate Policy Engine",
+    title: "A person signs off before money or trust moves",
     summary:
-      "Three Northline Supply Co. tool calls, a live threshold, a sign-off hold, and strict redaction. Approve, reject, or edit the payload and take a receipt.",
+      "Set a dollar limit, hold high-impact actions for a signature, and block anything that still contains private customer data. Then keep the receipt.",
+    outcome: "Risk",
     categories: ["Agents", "UI Craft"],
     notes: [
       {
@@ -137,9 +149,10 @@ export const craftStudies: CraftStudy[] = [
   {
     slug: "timetracker-classifier",
     date: "2026.10",
-    title: "TimeTracker Context Classifier",
+    title: "Know where the day went, without exporting the screen",
     summary:
-      "Scrub a synthetic app-switch timeline. A confidence threshold chooses a local rule, a redacted fallback, or a drop. Telemetry and the Swift branch stay on the page.",
+      "Scrub a sample workday. Routine work is filed on the device. Sensitive windows are dropped. Only an ambiguous moment would ever be escalated.",
+    outcome: "Adoption",
     categories: ["Native"],
     notes: [
       {

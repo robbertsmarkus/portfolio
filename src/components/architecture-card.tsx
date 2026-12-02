@@ -6,21 +6,21 @@ import { cx } from "@/lib/utils";
 const layers = [
   {
     id: "device",
-    kicker: "On device",
-    title: "macOS Swift capture",
-    body: "NSWorkspace and the focused window title land in local SQLite. Secrets stay in Keychain. This page does not read your machine.",
+    kicker: "Private by default",
+    title: "The workday stays on the machine",
+    body: "The app in front, and the window title, never need to leave the laptop. Secrets stay in the system keychain. This page does not read your machine.",
   },
   {
     id: "rules",
-    kicker: "Before the model",
-    title: "Rules, then a stream",
-    body: "Bundle id and title keywords classify the obvious fixtures. A model sees a redacted snippet only when the rule is unsure.",
+    kicker: "Local first",
+    title: "Routine work is filed without AI",
+    body: "Design, code, and meetings are obvious. Only an ambiguous moment is summarized, and only after private text is removed.",
   },
   {
     id: "core",
-    kicker: "Production core",
-    title: "Serverless Postgres and MCP",
-    body: "Neon holds runs and approvals. MCP tools are an allowlist. The public site stays on fixtures and does not open a connection.",
+    kicker: "One record",
+    title: "Approvals live in a small core",
+    body: "Runs and sign-offs have one source of truth. This public site does not connect to it. What you see here is a sample.",
   },
 ] as const;
 

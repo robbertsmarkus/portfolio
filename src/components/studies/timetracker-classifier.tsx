@@ -39,7 +39,7 @@ export function TimeTrackerClassifier({ mode = "full" }: { mode?: "mini" | "full
     const hop = classify(preview, defaultThreshold);
     return (
       <div className="space-y-3">
-        <FixtureNote>On device · synthetic windows</FixtureNote>
+        <FixtureNote>Sample day · stays on device</FixtureNote>
         <div className="flex flex-wrap gap-1.5">
           {fixtures.map((fixture) => (
             <button
@@ -57,7 +57,7 @@ export function TimeTrackerClassifier({ mode = "full" }: { mode?: "mini" | "full
           ))}
         </div>
         <p className="text-xs leading-relaxed text-muted">
-          <span className="text-emerald">{hop.bucket}.</span> {hop.hop} at {formatPercent(preview.confidence)}.
+          <span className="text-emerald">{hop.bucket}.</span> {hopWord(hop.hop)}.
         </p>
       </div>
     );
@@ -74,11 +74,11 @@ export function TimeTrackerClassifier({ mode = "full" }: { mode?: "mini" | "full
         <span className="h-2.5 w-2.5 rounded-full bg-coral" />
         <span className="h-2.5 w-2.5 rounded-full bg-amber" />
         <span className="h-2.5 w-2.5 rounded-full bg-emerald" />
-        <span className="ml-2 font-mono text-[11px] text-faint">TimeTracker · local fixtures</span>
+        <span className="ml-2 font-mono text-[11px] text-faint">TimeTracker · sample day</span>
         <span className="ml-auto font-mono text-[10px] uppercase tracking-[0.14em] text-faint">R resets</span>
       </div>
       <div className="space-y-5 p-4 sm:p-5">
-        <FixtureNote>No window on this machine is read</FixtureNote>
+        <FixtureNote>Your screen is not read. This is a sample day.</FixtureNote>
         <div className="flex flex-wrap gap-2">
           {fixtures.map((fixture) => (
             <button
@@ -98,7 +98,7 @@ export function TimeTrackerClassifier({ mode = "full" }: { mode?: "mini" | "full
         <div className="grid gap-4 lg:grid-cols-2">
           <label className="block min-w-0">
             <span className="flex items-baseline justify-between gap-3 text-sm text-ink">
-              Confidence threshold
+              How sure before we skip AI
               <span className="font-mono text-xs tabular-nums text-cobalt">{formatPercent(threshold)}</span>
             </span>
             <input
@@ -108,13 +108,13 @@ export function TimeTrackerClassifier({ mode = "full" }: { mode?: "mini" | "full
               max={0.99}
               step={0.01}
               value={threshold}
-              aria-label="Confidence threshold"
+              aria-label="How sure before we skip AI"
               onChange={(event) => setThreshold(Number(event.target.value))}
             />
           </label>
           <label className="block min-w-0">
             <span className="flex items-baseline justify-between gap-3 text-sm text-ink">
-              App-switch timeline
+              Workday
               <span className="font-mono text-xs tabular-nums text-cobalt">{mark.label}</span>
             </span>
             <input
@@ -124,7 +124,7 @@ export function TimeTrackerClassifier({ mode = "full" }: { mode?: "mini" | "full
               max={timelineEnd}
               step={1}
               value={minute}
-              aria-label="App-switch timeline"
+              aria-label="Workday"
               onChange={(event) => setMinute(Number(event.target.value))}
             />
             <span className="mt-2 flex justify-between font-mono text-[10px] text-faint">
@@ -150,35 +150,50 @@ export function TimeTrackerClassifier({ mode = "full" }: { mode?: "mini" | "full
             <span className="pill pill-cobalt">{active.app}</span>
             <span className={decision.hop === "drop" ? "pill pill-coral" : "pill pill-emerald"}>{decision.bucket}</span>
             <span className={decision.hop === "rule" ? "pill pill-cobalt" : decision.hop === "drop" ? "pill pill-coral" : "pill pill-amber"}>
-              {decision.hop}
+              {hopWord(decision.hop)}
             </span>
-            <span className="pill">{formatPercent(decision.confidence)} rule</span>
+            <span className="pill">{formatPercent(decision.confidence)} certain</span>
           </div>
           <p className="mt-3 font-mono text-xs text-faint">{active.title}</p>
-          <p className="mt-2 text-sm leading-relaxed text-ink">{active.rule}</p>
-          <p className="mt-2 text-sm leading-relaxed text-muted">{decision.reason}</p>
           <p className="mt-3 text-sm leading-relaxed text-muted">{active.summary}</p>
+          <details className="mt-3">
+            <summary className="cursor-pointer text-sm text-cobalt">Technical detail</summary>
+            <p className="mt-2 text-sm leading-relaxed text-ink">{active.rule}</p>
+            <p className="mt-2 text-sm leading-relaxed text-muted">{decision.reason}</p>
+          </details>
         </div>
         <dl className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-          <Stat label="Windows" value={String(stats.seen)} />
-          <Stat label="Local rules" value={String(stats.rule)} tone="emerald" />
-          <Stat label="Fallbacks" value={String(stats.fallback)} tone="amber" />
+          <Stat label="Moments" value={String(stats.seen)} />
+          <Stat label="Filed locally" value={String(stats.rule)} tone="emerald" />
+          <Stat label="Escalated" value={String(stats.fallback)} tone="amber" />
           <Stat label="Dropped" value={String(stats.dropped)} tone="coral" />
-          <Stat label="Mean score" value={formatPercent(stats.meanConfidence)} tone="cobalt" />
-          <Stat label="Latency" value={formatMs(stats.latencyMs)} />
-          <Stat label="Fallback tokens" value={String(stats.tokens)} />
-          <Stat label="Playhead" value={mark.label} />
+          <Stat label="Average certainty" value={formatPercent(stats.meanConfidence)} tone="cobalt" />
+          <Stat label="Time spent" value={formatMs(stats.latencyMs)} />
+          <Stat label="Model tokens" value={String(stats.tokens)} />
+          <Stat label="Clock" value={mark.label} />
         </dl>
         <div>
-          <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-faint">Implementation</p>
+          <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-faint">Technical detail</p>
           <pre className="mt-2 overflow-x-auto whitespace-pre-wrap break-words rounded-xl border border-line bg-canvas/60 p-3 font-mono text-[11px] leading-relaxed text-ink">
             {classifierSnippet(threshold)}
           </pre>
-          <p className="mt-2 text-xs text-muted">This window took the {decision.hop} branch.</p>
+          <p className="mt-2 text-xs text-muted">{hopSentence(decision.hop)}</p>
         </div>
       </div>
     </div>
   );
+}
+
+function hopWord(hop: Hop): string {
+  if (hop === "rule") return "Local";
+  if (hop === "drop") return "Dropped";
+  return "Escalated";
+}
+
+function hopSentence(hop: Hop): string {
+  if (hop === "rule") return "This moment was filed on the device.";
+  if (hop === "drop") return "This moment was dropped before it could leave.";
+  return "This moment would be escalated.";
 }
 
 function hopState(hop: Hop, index: number): { border: string; text: string } {

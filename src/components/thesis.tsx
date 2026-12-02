@@ -7,20 +7,20 @@ import { SectionIntro } from "@/components/ui";
 const claims = [
   {
     index: "01",
-    title: "Control over blind autonomy",
-    body: "Every write stops at a gate sized to its blast radius. Agents propose. A person approves.",
+    title: "Safe financial and brand guardrails before AI acts",
+    body: "Refunds, price changes, and customer notices stop when the amount or the trust risk is too high. A person signs, and the decision is kept.",
     artifact: <DigestGate />,
   },
   {
     index: "02",
-    title: "Measured reliability, not vibes",
-    body: "A golden set, a judge, and a latency budget decide what ships. Model choice is a measured trade.",
+    title: "Cut AI operating cost without losing accuracy",
+    body: "Compare a careful model with a faster, cheaper one. Routine work can move down a tier. The cases that protect the business stay put.",
     artifact: <EvalComparator mode="mini" />,
   },
   {
     index: "03",
-    title: "Native speed and production infrastructure",
-    body: "Capture stays on device. Durable state, MCP tools, and review live in a small serverless core.",
+    title: "Lightweight tools teams actually adopt",
+    body: "Private by default, quick to trust, and small enough to run beside the work. The heavy parts stay in one production core.",
     artifact: <ArchitectureCard />,
   },
 ];
@@ -31,8 +31,8 @@ export function Thesis() {
       <SectionIntro
         id="thesis-title"
         kicker="Thesis"
-        title="Why the systems are shaped this way"
-        body="Three claims. Each one sits next to a control you can operate. The fixtures are synthetic, and none of them call a model."
+        title="Three outcomes you can try"
+        body="Each claim sits next to a working control. The company is fictional. Nothing here spends money or calls a model."
       />
       <div className="mt-10 grid gap-4 lg:grid-cols-3">
         {claims.map((claim, index) => (
