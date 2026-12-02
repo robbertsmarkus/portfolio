@@ -21,11 +21,11 @@ export function HomeHero() {
             <span>{siteConfig.availability}</span>
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <a className="btn btn-solid" href="#craft">
-              See the examples
+            <a className="btn btn-solid" href="#work">
+              See my work
             </a>
             <a className="btn btn-ghost" href={siteConfig.bookingUrl} target="_blank" rel="noreferrer noopener">
-              Book a Working Session
+              Book a call
             </a>
           </div>
         </div>
