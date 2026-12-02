@@ -398,8 +398,7 @@ html[data-theme="light"] .hero-atmosphere {
   pointer-events: none;
 }
 
-.capsule-nav,
-.wordmark-pill {
+.capsule-nav {
   -webkit-backdrop-filter: blur(18px);
   backdrop-filter: blur(18px);
 }
@@ -413,6 +412,8 @@ html[data-theme="light"] .hero-atmosphere {
   position: relative;
   z-index: 10;
   margin-top: -2.5rem;
+  /* 80px of room, then another 64px of scroll before the next edge arrives. */
+  padding-bottom: 9rem;
   border-top: 1px solid var(--line);
   border-top-left-radius: 32px;
   border-top-right-radius: 32px;
@@ -464,6 +465,13 @@ html[data-theme="dark"] .sheet-4 {
   transform-origin: center top;
 }
 
+
+@media (min-width: 640px) {
+  .sheet {
+    /* 160px of room, then another 96px so the finished sheet can rest. */
+    padding-bottom: 16rem;
+  }
+}
 
 @media (min-width: 768px) {
   .sheet {

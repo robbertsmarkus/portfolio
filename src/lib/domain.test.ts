@@ -4,7 +4,8 @@ import { describe, expect, it } from "vitest";
 import { agentTrace } from "@/lib/agents";
 import sitemap from "@/app/sitemap";
 import { siteConfig, themeFromCookie } from "@/lib/config";
-import { activeCapsuleSegment, capsuleHighlightIndex, capsuleHomeHref, themeToggleLabel } from "@/lib/capsule";
+import { activeCapsuleSegment, capsuleHighlightIndex, capsuleHomeHref, capsuleSegments, themeToggleLabel } from "@/lib/capsule";
+import { sheetStickyTop } from "@/lib/sheets";
 import { fixtures } from "@/lib/classifier";
 import { adjacentCraft, craftFilters, craftStudies, filterCraft, getCraft } from "@/lib/craft";
 import { evalCases, summarize } from "@/lib/evals";
@@ -39,20 +40,32 @@ describe("site config", () => {
 });
 
 describe("capsule navigation", () => {
-  it("marks the active route and keeps home one click away", () => {
+  it("keeps home inside the capsule and marks the active route", () => {
+    expect(capsuleSegments).toEqual(["home", "craft", "work", "theme", "book"]);
     expect(capsuleHomeHref).toBe("/");
-    expect(activeCapsuleSegment("/")).toBeNull();
-    expect(capsuleHighlightIndex("/")).toBeNull();
+    expect(activeCapsuleSegment("/")).toBe("home");
+    expect(capsuleHighlightIndex("/")).toBe(0);
     expect(activeCapsuleSegment("/craft")).toBe("craft");
     expect(activeCapsuleSegment("/craft/approval-queue")).toBe("craft");
-    expect(capsuleHighlightIndex("/craft/eval-comparator")).toBe(0);
+    expect(capsuleHighlightIndex("/craft/eval-comparator")).toBe(1);
     expect(activeCapsuleSegment("/work")).toBe("work");
     expect(activeCapsuleSegment("/work/timetracker")).toBe("work");
-    expect(capsuleHighlightIndex("/work/agent-map")).toBe(1);
+    expect(capsuleHighlightIndex("/work/agent-map")).toBe(2);
+    expect(capsuleHighlightIndex("/missing")).toBeNull();
     expect(themeToggleLabel("light")).toBe("Switch to dark");
     expect(themeToggleLabel("dark")).toBe("Switch to light");
     const urls = sitemap().map((entry) => entry.url);
     expect(urls.some((url) => url.includes("/nav-lab"))).toBe(false);
+  });
+});
+
+describe("stacked sheets", () => {
+  it("sticks a sheet only after its bottom reaches the viewport", () => {
+    expect(sheetStickyTop(0, 700, 900)).toBe(0);
+    expect(sheetStickyTop(0, 1400, 900)).toBe(-500);
+    expect(sheetStickyTop(3, 1600, 900)).toBe(-700);
+    expect(sheetStickyTop(4, 420, 900)).toBe(480);
+    expect(sheetStickyTop(1, 900, 900)).toBe(0);
   });
 });
 

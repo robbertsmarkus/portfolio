@@ -17,7 +17,7 @@ export default function HomePage() {
         </div>
       </div>
       <section id="craft" data-sheet className="sheet sheet-2 scroll-mt-24">
-        <div data-sheet-face className="mx-auto max-w-6xl px-5 pb-20 pt-10 sm:pb-24 sm:pt-14">
+        <div data-sheet-face className="mx-auto max-w-6xl px-5 pt-12 sm:pt-16">
           <SectionIntro
             kicker="In practice"
             title="Four decisions you can try"
@@ -27,7 +27,7 @@ export default function HomePage() {
         </div>
       </section>
       <section id="work" data-sheet className="sheet sheet-3 scroll-mt-24">
-        <div data-sheet-face className="mx-auto max-w-6xl px-5 pb-20 pt-10 sm:pb-24 sm:pt-16">
+        <div data-sheet-face className="mx-auto max-w-6xl px-5 pt-12 sm:pt-16">
           <SectionIntro
             kicker="Selected systems"
             title="The operations behind the examples"

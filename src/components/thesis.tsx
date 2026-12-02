@@ -27,7 +27,7 @@ const claims = [
 
 export function Thesis() {
   return (
-    <section className="mx-auto max-w-6xl px-5 py-20 sm:py-28" aria-labelledby="thesis-title">
+    <section className="mx-auto max-w-6xl px-5 pt-16 sm:pt-24" aria-labelledby="thesis-title">
       <SectionIntro
         id="thesis-title"
         kicker="Thesis"

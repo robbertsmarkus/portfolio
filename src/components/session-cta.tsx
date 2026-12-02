@@ -2,7 +2,7 @@ import { siteConfig } from "@/lib/config";
 
 export function SessionCta() {
   return (
-    <section className="mx-auto max-w-6xl px-5 pb-20" aria-labelledby="session-title">
+    <section className="mx-auto max-w-6xl px-5 pt-16 sm:pt-20" aria-labelledby="session-title">
       <div className="glass-card wash wash-slate px-6 py-10 sm:px-10">
         <p className="section-kicker">Working session</p>
         <h2 id="session-title" className="relative mt-3 max-w-2xl font-serif text-3xl font-light tracking-[-0.03em] text-ink sm:text-4xl">

@@ -4,14 +4,18 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { siteConfig } from "@/lib/config";
-import {
-  activeCapsuleSegment,
-  capsuleHighlightIndex,
-  capsuleHomeHref,
-  themeToggleLabel,
-} from "@/lib/capsule";
+import { activeCapsuleSegment, capsuleHighlightIndex, capsuleHomeHref, themeToggleLabel } from "@/lib/capsule";
 import { toggleTheme, useTheme } from "@/components/theme-toggle";
 import { cx } from "@/lib/utils";
+
+function HomeIcon() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.4">
+      <path d="M2.8 8.1 9 2.8l6.2 5.3V15a1 1 0 0 1-1 1H3.8a1 1 0 0 1-1-1V8.1Z" />
+      <path d="M7 16V10.5h4V16" />
+    </svg>
+  );
+}
 
 function SunIcon() {
   return (
@@ -47,7 +51,7 @@ export function SiteHeader() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const item = "relative z-10 flex h-10 items-center justify-center rounded-full px-2 text-sm text-ink";
+  const item = "relative z-10 flex h-10 items-center justify-center rounded-full px-1.5 text-sm text-ink sm:px-2";
 
   return (
     <header className="site-header">
@@ -57,42 +61,42 @@ export function SiteHeader() {
       >
         Skip to content
       </a>
-      <div className="relative mx-auto flex h-16 max-w-6xl items-center gap-3 px-4 sm:px-5">
-        <Link
-          href={capsuleHomeHref}
-          aria-label="Markus Robberts, home"
-          aria-current={path === "/" ? "page" : undefined}
-          className="wordmark-pill pointer-events-auto relative z-10 shrink-0 rounded-full border border-line bg-card/70 px-3 py-1.5 font-serif text-lg font-light tracking-tight text-ink"
-        >
-          <span className="sm:hidden">MR</span>
-          <span className="hidden sm:inline">Markus Robberts</span>
-        </Link>
-        <div className="pointer-events-none relative z-10 ml-auto min-w-0 flex-1 lg:absolute lg:left-1/2 lg:ml-0 lg:w-[26rem] lg:max-w-[calc(100%-16rem)] lg:-translate-x-1/2">
+      <div className="flex h-16 items-center justify-center px-4">
         <nav
           aria-label="Primary"
           onMouseLeave={() => setHot(routeIndex)}
           className={cx(
-            "capsule-nav pointer-events-auto rounded-full border border-line bg-card/70 p-1 shadow-[0_8px_24px_rgba(0,0,0,0.05)] transition-[transform,box-shadow] duration-200",
+            "capsule-nav pointer-events-auto w-full max-w-[22.5rem] rounded-full border border-line bg-card/70 p-1 shadow-[0_8px_24px_rgba(0,0,0,0.05)] transition-[transform,box-shadow] duration-200 sm:max-w-[28rem]",
             lifted && "shadow-[0_18px_40px_rgba(0,0,0,0.14)] lg:translate-y-1",
           )}
         >
-          <div className="relative grid grid-cols-4">
+          <div className="relative grid grid-cols-5">
             {hot !== null ? (
               <span
                 aria-hidden="true"
                 className={cx(
-                  "pointer-events-none absolute inset-y-0 left-0 w-1/4 rounded-full transition-transform duration-200",
-                  hot === 3 ? "bg-emerald/25" : "bg-ink/10",
+                  "pointer-events-none absolute inset-y-0 left-0 w-1/5 rounded-full transition-transform duration-200",
+                  hot === 4 ? "bg-emerald/25" : "bg-ink/10",
                 )}
                 style={{ transform: `translateX(${hot * 100}%)` }}
               />
             ) : null}
             <Link
-              href="/craft"
-              aria-current={active === "craft" ? "page" : undefined}
+              href={capsuleHomeHref}
+              aria-label="Home"
+              aria-current={active === "home" ? "page" : undefined}
               className={item}
               onMouseEnter={() => setHot(0)}
               onFocus={() => setHot(0)}
+            >
+              <HomeIcon />
+            </Link>
+            <Link
+              href="/craft"
+              aria-current={active === "craft" ? "page" : undefined}
+              className={item}
+              onMouseEnter={() => setHot(1)}
+              onFocus={() => setHot(1)}
             >
               Craft
             </Link>
@@ -100,8 +104,8 @@ export function SiteHeader() {
               href="/work"
               aria-current={active === "work" ? "page" : undefined}
               className={item}
-              onMouseEnter={() => setHot(1)}
-              onFocus={() => setHot(1)}
+              onMouseEnter={() => setHot(2)}
+              onFocus={() => setHot(2)}
             >
               Work
             </Link>
@@ -111,8 +115,8 @@ export function SiteHeader() {
               aria-pressed={theme === "dark"}
               aria-label={themeToggleLabel(theme)}
               onClick={() => toggleTheme()}
-              onMouseEnter={() => setHot(2)}
-              onFocus={() => setHot(2)}
+              onMouseEnter={() => setHot(3)}
+              onFocus={() => setHot(3)}
             >
               {theme === "dark" ? <SunIcon /> : <MoonIcon />}
             </button>
@@ -121,14 +125,13 @@ export function SiteHeader() {
               target="_blank"
               rel="noreferrer noopener"
               className={cx(item, "font-medium text-emerald")}
-              onMouseEnter={() => setHot(3)}
-              onFocus={() => setHot(3)}
+              onMouseEnter={() => setHot(4)}
+              onFocus={() => setHot(4)}
             >
               Book
             </a>
           </div>
         </nav>
-        </div>
       </div>
     </header>
   );

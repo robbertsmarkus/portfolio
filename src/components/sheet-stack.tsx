@@ -1,8 +1,7 @@
 "use client";
 
 import { useEffect, useRef, type ReactNode } from "react";
-
-const HEADER = 64;
+import { sheetStickyTop } from "@/lib/sheets";
 
 export function SheetStack({ children }: { children: ReactNode }) {
   const rootRef = useRef<HTMLDivElement>(null);
@@ -16,7 +15,6 @@ export function SheetStack({ children }: { children: ReactNode }) {
 
     const layout = () => {
       const viewport = window.innerHeight;
-      const visible = Math.max(viewport - HEADER, 1);
       sheets.forEach((sheet, index) => {
         sheet.style.zIndex = String(10 + index);
         if (motion.matches) {
@@ -24,9 +22,7 @@ export function SheetStack({ children }: { children: ReactNode }) {
           sheet.style.top = "auto";
           return;
         }
-        const height = sheet.offsetHeight;
-        const stick = index === 0 ? 0 : HEADER;
-        const top = height <= visible ? stick : viewport - height;
+        const top = sheetStickyTop(index, sheet.offsetHeight, viewport);
         sheet.style.position = "sticky";
         sheet.style.top = `${top}px`;
       });
