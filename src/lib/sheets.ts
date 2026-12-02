@@ -1,6 +1,13 @@
-/** Stick a sheet only once its bottom has reached the bottom of the viewport. */
-export function sheetStickyTop(index: number, height: number, viewport: number): number {
-  const reached = viewport - height;
-  if (index === 0) return Math.min(0, reached);
-  return reached;
+export type HeroPlacement = {
+  position: "sticky" | "relative";
+  top: "0px" | "auto";
+};
+
+/**
+ * Only the hero pins, so the overview sheet can glide over it.
+ * Reduced motion lets the hero scroll away with the rest of the page.
+ */
+export function heroPlacement(reducedMotion: boolean): HeroPlacement {
+  if (reducedMotion) return { position: "relative", top: "auto" };
+  return { position: "sticky", top: "0px" };
 }

@@ -9,23 +9,23 @@ export default function HomePage() {
   return (
     <SheetStack>
       <HomeHero />
-      <section id="overview" data-sheet className="sheet sheet-1">
-        <div data-sheet-face className="mx-auto max-w-6xl px-5 pt-16 sm:pt-20">
-          <HomeOverview />
-        </div>
-      </section>
-      <section id="why-ai" data-sheet className="sheet sheet-2">
-        <div data-sheet-face className="mx-auto max-w-6xl px-5 pt-16 sm:pt-20">
-          <HomeImpact />
-        </div>
-      </section>
-      <section id="work" data-sheet className="sheet sheet-3 scroll-mt-24">
-        <div data-sheet-face className="mx-auto max-w-6xl px-5 pt-16 sm:pt-20">
-          <HomeWork />
-        </div>
-      </section>
-      <div data-sheet className="sheet sheet-4">
-        <div data-sheet-face>
+      <div className="home-flow">
+        <section id="overview" className="band band-overview py-20 sm:py-28">
+          <div className="mx-auto max-w-6xl px-5">
+            <HomeOverview />
+          </div>
+        </section>
+        <section id="why-ai" className="band band-impact py-24 sm:py-32">
+          <div className="mx-auto max-w-6xl px-5">
+            <HomeImpact />
+          </div>
+        </section>
+        <section id="work" className="band band-work scroll-mt-24 py-20 sm:py-28">
+          <div className="mx-auto max-w-6xl px-5">
+            <HomeWork />
+          </div>
+        </section>
+        <div className="band band-close pb-16 pt-8 sm:pb-24 sm:pt-10">
           <SessionCta />
         </div>
       </div>
