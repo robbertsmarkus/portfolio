@@ -412,8 +412,8 @@ html[data-theme="light"] .hero-atmosphere {
   position: relative;
   z-index: 10;
   margin-top: -2.5rem;
-  /* 80px of room, then another 64px of scroll before the next edge arrives. */
-  padding-bottom: 9rem;
+  /* 96px, so about 56px stays visible once the next sheet overlaps by 40px. */
+  padding-bottom: 6rem;
   border-top: 1px solid var(--line);
   border-top-left-radius: 32px;
   border-top-right-radius: 32px;
@@ -437,6 +437,8 @@ html[data-theme="light"] .hero-atmosphere {
 
 .sheet-4 {
   --sheet: #f6f0e6;
+  margin-bottom: 0;
+  padding-bottom: 3rem;
 }
 
 html[data-theme="dark"] .sheet {
@@ -468,8 +470,12 @@ html[data-theme="dark"] .sheet-4 {
 
 @media (min-width: 640px) {
   .sheet {
-    /* 160px of room, then another 96px so the finished sheet can rest. */
-    padding-bottom: 16rem;
+    /* 128px, so about 80px stays visible once the next sheet overlaps by 48px. */
+    padding-bottom: 8rem;
+  }
+
+  .sheet-4 {
+    padding-bottom: 4rem;
   }
 }
 
