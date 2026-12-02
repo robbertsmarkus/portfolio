@@ -1,0 +1,57 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import type { ComponentType } from "react";
+import { HowItWorks } from "@/components/how-it-works";
+import { AgentMapSurface } from "@/components/studies/agent-map-surface";
+import { ApprovalQueue } from "@/components/studies/approval-queue";
+import { EvalComparator } from "@/components/studies/eval-comparator";
+import { TimeTrackerClassifier } from "@/components/studies/timetracker-classifier";
+import { craftStudies, getCraft } from "@/lib/craft";
+
+const sandboxes: Record<string, ComponentType<{ mode?: "mini" | "full" }>> = {
+  "agent-map-surface": AgentMapSurface,
+  "eval-comparator": EvalComparator,
+  "approval-queue": ApprovalQueue,
+  "timetracker-classifier": TimeTrackerClassifier,
+};
+
+export function generateStaticParams() {
+  return craftStudies.map((study) => ({ slug: study.slug }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const study = getCraft(slug);
+  if (!study) return { title: "Craft" };
+  return { title: study.title, description: study.summary };
+}
+
+export default async function CraftStudyPage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const study = getCraft(slug);
+  if (!study) notFound();
+  const Sandbox = sandboxes[study.slug];
+  if (!Sandbox) notFound();
+
+  return (
+    <article className="mx-auto max-w-6xl px-5 py-14 sm:py-20">
+      <Link href="/craft" className="text-sm text-cobalt">
+        All craft
+      </Link>
+      <p className="section-kicker mt-6">
+        {study.date} · {study.categories.join(" / ")}
+      </p>
+      <h1 className="mt-3 max-w-3xl text-4xl font-medium tracking-[-0.03em] text-ink sm:text-5xl">{study.title}</h1>
+      <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">{study.summary}</p>
+      <div className="glass-card mt-8 min-w-0 p-4 sm:p-6">
+        <Sandbox mode="full" />
+      </div>
+      <HowItWorks notes={study.notes} />
+    </article>
+  );
+}
