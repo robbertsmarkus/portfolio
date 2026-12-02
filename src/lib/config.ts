@@ -1,5 +1,5 @@
 const BOOKING_FALLBACK = "https://calendar.app.google/RNH2sCRmV5oj3M1UA";
-const SITE_FALLBACK = "https://themarkusrobberts.com";
+const SITE_FALLBACK = "https://themarkusrobberts.xyz";
 
 function readPublic(value: string | undefined, fallback: string): string {
   const trimmed = value?.trim();

@@ -6,7 +6,7 @@ The first read is the commercial outcome. The engineering proof sits under "Unde
 
 The public pages run on synthetic fixtures. Nothing in the browser calls a model or a private API. Northline Supply Co. is a fixture brand.
 
-Final domain: [https://themarkusrobberts.com](https://themarkusrobberts.com). The app is ready for a Vercel `*.vercel.app` preview with no required environment variables.
+Final domain: [https://themarkusrobberts.xyz](https://themarkusrobberts.xyz). The app is ready for a Vercel `*.vercel.app` preview with no required environment variables.
 
 ## Stack
 
@@ -34,7 +34,7 @@ npm run dev
 
 | Variable | Fallback |
 | --- | --- |
-| `NEXT_PUBLIC_SITE_URL` | `https://themarkusrobberts.com` |
+| `NEXT_PUBLIC_SITE_URL` | `https://themarkusrobberts.xyz` |
 | `NEXT_PUBLIC_BOOKING_URL` | `https://calendar.app.google/RNH2sCRmV5oj3M1UA` |
 
 Copy `.env.example` if you want the names local. Empty values keep the fallbacks in `src/lib/config.ts`.

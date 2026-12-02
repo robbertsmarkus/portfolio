@@ -14,7 +14,7 @@ const emDash = String.fromCharCode(0x2014);
 describe("site config", () => {
   it("uses the public fallbacks when env vars are empty", () => {
     expect(siteConfig.bookingFallback).toBe("https://calendar.app.google/RNH2sCRmV5oj3M1UA");
-    expect(siteConfig.siteFallback).toBe("https://themarkusrobberts.com");
+    expect(siteConfig.siteFallback).toBe("https://themarkusrobberts.xyz");
     if (!process.env.NEXT_PUBLIC_BOOKING_URL?.trim()) {
       expect(siteConfig.bookingUrl).toBe(siteConfig.bookingFallback);
     }
