@@ -61,6 +61,7 @@ html {
 
 body {
   min-height: 100%;
+  overflow-x: clip;
   background-color: var(--canvas);
   background-image:
     radial-gradient(1000px 420px at 0% -10%, color-mix(in oklab, var(--cobalt) 10%, transparent), transparent 55%),
@@ -331,4 +332,20 @@ summary::-webkit-details-marker {
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--faint);
+}
+
+.field {
+  width: 100%;
+  border-radius: 0.75rem;
+  border: 1px solid var(--line);
+  background: color-mix(in oklab, var(--canvas) 70%, transparent);
+  color: var(--ink);
+  padding: 0.45rem 0.7rem;
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.lab-range {
+  width: 100%;
+  accent-color: var(--cobalt);
 }

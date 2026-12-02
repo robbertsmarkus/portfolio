@@ -12,8 +12,10 @@ export function formatMs(ms: number): string {
 }
 
 export function formatUsd(amount: number): string {
-  if (amount < 0.01) return `$${amount.toFixed(4)}`;
-  return `$${amount.toFixed(2)}`;
+  const sign = amount < 0 ? "-" : "";
+  const abs = Math.abs(amount);
+  if (abs < 0.01) return `${sign}$${abs.toFixed(4)}`;
+  return `${sign}$${abs.toFixed(2)}`;
 }
 
 export function percentile(values: number[], p: number): number {

@@ -1,6 +1,8 @@
 # Markus Robberts
 
-Personal site for an agentic AI and solutions engineer. Day 1 is a dark-first portfolio with a light theme, a liquid-glass hero, an interactive craft lab, and three technical case studies.
+Personal site for an agentic AI and solutions engineer. The public shell is a dark-first portfolio with a light theme, a liquid-glass hero, an interactive craft lab, and three technical case studies.
+
+Day 2 deepens the four `/craft` studies: a live approval policy, an eval bench with a hybrid router, a multi-agent topology with failure injection, and a TimeTracker threshold lab. Every study still runs on fixtures in the browser.
 
 The public pages run on synthetic fixtures. Nothing in the browser calls a model or a private API. Northline Supply Co. is a fixture brand.
 

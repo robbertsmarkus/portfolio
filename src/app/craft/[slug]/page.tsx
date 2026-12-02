@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { ComponentType } from "react";
 import { HowItWorks } from "@/components/how-it-works";
+import { StudyNav } from "@/components/study-nav";
 import { AgentMapSurface } from "@/components/studies/agent-map-surface";
 import { ApprovalQueue } from "@/components/studies/approval-queue";
 import { EvalComparator } from "@/components/studies/eval-comparator";
@@ -39,7 +40,7 @@ export default async function CraftStudyPage({ params }: { params: Promise<{ slu
   if (!Sandbox) notFound();
 
   return (
-    <article className="mx-auto max-w-6xl px-5 py-14 sm:py-20">
+    <article className="mx-auto min-w-0 max-w-6xl overflow-x-clip px-5 py-14 sm:py-20">
       <Link href="/craft" className="text-sm text-cobalt">
         All craft
       </Link>
@@ -52,6 +53,7 @@ export default async function CraftStudyPage({ params }: { params: Promise<{ slu
         <Sandbox mode="full" />
       </div>
       <HowItWorks notes={study.notes} />
+      <StudyNav slug={study.slug} />
     </article>
   );
 }

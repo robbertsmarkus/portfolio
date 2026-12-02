@@ -128,7 +128,7 @@ export const workStudies: WorkStudy[] = [
         heading: "Tests and the public lab",
         paragraphs: [
           "XCTest covers the rule table and the redaction filter. Those are the branches that fail quietly if they rot.",
-          "The public lab replays five synthetic fixtures so the same branching is visible without reading anyone’s real windows. The stream on that page reveals a local string. It does not call a model.",
+          "The public lab replays six synthetic fixtures, including a keychain prompt that is dropped on device, so the same branching is visible without reading anyone's real windows. The sentence on that page is local. It does not call a model.",
         ],
         aside: [
           { label: "XCTest", value: "Rule table and redaction filter" },

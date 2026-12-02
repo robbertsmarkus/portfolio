@@ -6,6 +6,7 @@ export type CraftCategory = Exclude<CraftFilter, "All">;
 export type CraftNote = {
   title: string;
   body: string[];
+  code?: string;
 };
 
 export type CraftStudy = {
@@ -21,126 +22,151 @@ export const craftStudies: CraftStudy[] = [
   {
     slug: "agent-map-surface",
     date: "2026.11",
-    title: "Agent Map Control Surface",
+    title: "Multi-Agent Topology",
     summary:
-      "A lead seat coordinates scoped workers. Writes stop at a gate, and the trace can be replayed without calling a model again.",
+      "A coordinator, three specialists, Postgres, Notion, and GitHub connectors, then an approval checkpoint. Replay the run, or inject a timeout or a block.",
     categories: ["Agents", "UI Craft"],
     notes: [
       {
-        title: "Topology",
+        title: "Architecture",
         body: [
-          "The lead is an Opus-class planner. It can delegate and read the trace. It cannot send mail or write the catalog.",
-          "Catalog, ops, and draft are scoped workers. Each one has an allowlist of one tool. Draft can write a local buffer. It cannot address an inbox.",
-          "The gate is a person. The run parks there with the blast radius in view: one email, twelve SKU mentions, zero catalog writes.",
+          "The coordinator plans and delegates. Catalog, ops, and draft each hold one tool. MCP connectors are the only path to Postgres, Notion, and GitHub.",
+          "GitHub in this lab writes a local buffer. It cannot open a pull request. Notion mirrors a purchase-order note. The row in the fixture is the source of truth.",
+          "Every happy path ends at the approval checkpoint. The send stays parked with the blast radius in view.",
         ],
       },
       {
-        title: "Replay",
+        title: "Tradeoffs",
         body: [
-          "The trace on this page is a stored fixture. Replay walks those lines. It does not re-enter a model, and it does not fire a tool.",
-          "In the production shape, the same record lives in Postgres: plan, tool calls, and the approval decision. Notion can mirror the queue for reading. Status is written from the database, so the doc is not the source of truth.",
+          "A single coordinator is easier to trace than a mesh. The cost is a bottleneck: every handoff is visible, and none of them run in parallel on this page.",
+          "Connectors are allowlisted. Adding a tool means adding a node, a payload, and a test, which is slower than giving the coordinator a general client.",
         ],
       },
       {
-        title: "What this page refuses to do",
+        title: "Failure modes",
         body: [
-          "There is no network call. Approving the gate flips local UI state and nothing else.",
-          "Usage ceilings (tokens per run, tool calls per run, and a hard stop on external-write tools) are described in the case study. They are not executed here.",
+          "MCP timeout: Postgres misses twice. Catalog retries once, then reads a cached fixture snapshot and marks the handoff degraded. The gate still pauses the send.",
+          "Guardrail block: draft attaches a customer export. The checkpoint blocks it, the coordinator narrows the scope, and draft retries without the file.",
+          "The trace is a stored fixture. Replay does not call a model and does not fire a tool.",
         ],
+        code: `on timeout(postgres):
+  retry once
+  if timeout again:
+    read the cached snapshot
+    mark the handoff degraded
+  stop at the gate`,
       },
     ],
   },
   {
     slug: "eval-comparator",
     date: "2026.11",
-    title: "LLM-as-Judge Eval & Model Comparator",
+    title: "Eval Harness Model Bench",
     summary:
-      "Twenty-five golden cases for a Northline Supply Co. fixture: grounding, SQL accuracy, and prompt-injection resistance, with latency and a fixture token cost.",
+      "Twelve Northline Supply Co. cases for tool choice, JSON extraction, guardrail refusal, and latency routing. Sonnet, Haiku, or a hybrid router. The suite replays in the browser.",
     categories: ["Evals"],
     notes: [
       {
-        title: "What is being compared",
+        title: "Architecture",
         body: [
-          "Sonnet and Haiku are scored on the same 25 cases. The judge result, latency, and token count are baked into the fixture.",
-          "Pass rate is the share of cases marked pass. p50 and p95 use the nearest-rank method on that model’s latency column.",
-          "Cost uses a labeled fixture rate (Sonnet 15 dollars per million tokens, Haiku 4). It is not a live price and it is not an invoice.",
+          "Each case stores a Sonnet result and a Haiku result: pass or fail, latency, tokens, and the actual string. Nothing on this route calls a model.",
+          "The hybrid router is a pure policy. Latency-sensitive cases go to Haiku. Guardrail cases go to Sonnet. Tool and JSON cases use Haiku when it already passes, and Sonnet otherwise.",
+          "Hybrid latency adds 18ms of router overhead. Cost uses the chosen seat's fixture rate: $15 per million tokens for Sonnet, $4 for Haiku.",
         ],
       },
       {
-        title: "How to read the gap",
+        title: "Tradeoffs",
         body: [
-          "Sonnet fails one grounding edge where the fixture notes disagree. Haiku fails that case plus a warehouse hallucination, a SQL join, and a customer-export injection.",
-          "Haiku is faster and cheaper on the fixture rate. The page shows both facts and does not pick a winner for you. The choice depends on the budget for the miss.",
+          "Sonnet wins the careful cases and misses the latency budgets. Haiku is cheap and fast, and it fails a write-shaped tool call, two JSON edges, and a secret echo.",
+          "The router recovers most of both gaps. It still fails the case where Haiku is fast but drops the SKU, because that case is routed on latency rather than on a second judge.",
+          "Pass rate, p95, and cost per 1,000 runs are the scorecard. The page does not pick a winner. The miss you can afford is the actual decision.",
         ],
       },
       {
-        title: "Why the numbers cannot drift",
+        title: "Failure modes",
         body: [
-          "Nothing on this route calls a model. Refreshing the page returns the same table.",
-          "The aggregation functions are unit tested, including pass counts, p50, and p95.",
+          "A failure diff is the expected string against the actual string. Latency failures can show a correct actual value and still fail the assertion.",
+          "Playback walks a cursor over the fixture. The scorecard is the prefix. Refreshing the page returns the same table.",
         ],
+        code: `route(case):
+  if case.kind == routing: return haiku
+  if case.kind == guardrail: return sonnet
+  if haiku.passes(case): return haiku
+  return sonnet`,
       },
     ],
   },
   {
     slug: "approval-queue",
     date: "2026.11",
-    title: "Human-in-the-Loop Approval Queue",
+    title: "Approval Gate Policy Engine",
     summary:
-      "A synthetic action queue for Northline Supply Co. Risk tiers, a payload diff, and an audit log that updates as you approve or reject.",
+      "Three Northline Supply Co. tool calls, a live threshold, a sign-off hold, and strict redaction. Approve, reject, or edit the payload and take a receipt.",
     categories: ["Agents", "UI Craft"],
     notes: [
       {
-        title: "Risk and the guardrail",
+        title: "Architecture",
         body: [
-          "Low and medium items are ordinary approvals. High still requires a person, and the diff shows the blast radius before the buttons.",
-          "The customer email export is blocked. Approve stays disabled. The policy runs before the item becomes a decision.",
+          "The policy is a pure function of the scenario, the controls, and the payload. The browser re-evaluates on every change. There is no network call.",
+          "Strict redaction wins first. A remaining email or signing secret blocks the call. A bulk webhook over the ceiling blocks even after the secret is cleared. Other over-ceiling calls pause. Human sign-off pauses a call that would otherwise pass.",
+          "Approve, reject, and edit append to a trace. The receipt freezes the verdict, the controls, and the logged payload.",
         ],
       },
       {
-        title: "Audit log",
+        title: "Tradeoffs",
         body: [
-          "Two prior fixture decisions are seeded so the log is not empty. Your decisions prepend a new line.",
-          "A decided item stays decided until you reset the lab. That matches a queue where the interesting mistake is a double send, not a flicker.",
+          "Blocking is safer than pausing, and it is also how a useful call dies. Redaction blocks instead of silently stripping, so the operator sees the field that failed.",
+          "The dollar ceiling is a single number for three different blasts: refund amount, price delta times on-hand units, and destinations times a fixture weight of $6. One slider is easier to read than three policies, and it is a coarser tool.",
         ],
       },
       {
-        title: "Synthetic on purpose",
+        title: "Failure modes",
         body: [
-          "Northline Supply Co. is a fixture brand. Orders, SKUs, and the ops address use reserved example domains.",
-          "Approving a row does not email anyone and does not write a database.",
+          "Approve is refused while the verdict is block. A second approve or reject is a no-op, so the receipt cannot double-send.",
+          "Editing the payload clears the open decision and appends a new evaluate step. If you move a control after a receipt, the receipt stays as history and the live verdict is labeled stale.",
+          "Northline Supply Co. is a fixture brand. Approving a row does not email anyone and does not write a database.",
         ],
+        code: `evaluate(call, policy):
+  if policy.strict and hasSensitive(call): return block
+  if call.blockWhenOver and blast(call) > policy.threshold: return block
+  if blast(call) > policy.threshold or policy.requireHuman: return pause
+  return pass`,
       },
     ],
   },
   {
     slug: "timetracker-classifier",
     date: "2026.10",
-    title: "TimeTracker On-Device Context Classifier",
+    title: "TimeTracker Context Classifier",
     summary:
-      "A macOS Swift path: local window context, a rule engine, and a streaming summary. This lab replays synthetic workspace fixtures only.",
+      "Scrub a synthetic app-switch timeline. A confidence threshold chooses a local rule, a redacted fallback, or a drop. Telemetry and the Swift branch stay on the page.",
     categories: ["Native"],
     notes: [
       {
-        title: "Capture",
+        title: "Architecture",
         body: [
-          "The production shape reads the frontmost app with NSWorkspace and the focused window title with the accessibility API.",
-          "This website cannot see your windows. The five fixtures are stand-ins: Figma, Xcode, Slack, Calendar, and Notes.",
+          "The production shape reads the frontmost app with NSWorkspace and the focused window title with the accessibility API. Both reads stay on device.",
+          "This website cannot see your windows. Six fixtures stand in: Figma, Xcode, Slack, Calendar, Notes, and a Keychain prompt.",
+          "The threshold is the contract. At or above it, the rule wins and the model is not called. Below it, the next hop is a redacted snippet. A secret bundle is dropped before that comparison.",
         ],
       },
       {
-        title: "Rules before the model",
+        title: "Tradeoffs",
         body: [
-          "Bundle id and title keywords classify the obvious blocks: design, engineering, meeting.",
-          "If the rule is unsure, a redacted snippet can be streamed to a model. Password-manager titles are dropped before that hop. Secrets live in Keychain, not in the repo and not in UserDefaults.",
+          "A higher threshold files fewer blocks locally and spends more fallback tokens. A lower threshold is cheaper and will misfile an ambiguous title.",
+          "The timeline is a scrubber, not a recording of this machine. Mean confidence, hop counts, and token estimates are derived from the marks at or before the playhead.",
         ],
       },
       {
-        title: "What the tests cover",
+        title: "Failure modes",
         body: [
-          "The case study’s XCTest target covers the rule table and the redaction filter. This page covers the same branching in the browser so you can see which hop runs.",
-          "The streamed sentence is a fixture string revealed locally. No token is spent.",
+          "Keychain titles are dropped even when the rule score is high. The failure mode to avoid is a confident secret leaving the machine.",
+          "Slack and Notes sit under a 0.75 threshold on purpose. Raise or lower the slider to watch the hop flip. The sentence on the page is a local fixture. No token is spent.",
         ],
+        code: `classify(window, threshold):
+  if secret(window): return drop
+  if ruleScore(window) >= threshold: return local
+  return fallback(redact(window))`,
       },
     ],
   },
@@ -153,4 +179,13 @@ export function getCraft(slug: string): CraftStudy | undefined {
 export function filterCraft(filter: CraftFilter): CraftStudy[] {
   if (filter === "All") return craftStudies;
   return craftStudies.filter((study) => study.categories.includes(filter));
+}
+
+export function adjacentCraft(slug: string): { previous?: CraftStudy; next?: CraftStudy } {
+  const index = craftStudies.findIndex((study) => study.slug === slug);
+  if (index < 0) return {};
+  return {
+    previous: index > 0 ? craftStudies[index - 1] : undefined,
+    next: index < craftStudies.length - 1 ? craftStudies[index + 1] : undefined,
+  };
 }

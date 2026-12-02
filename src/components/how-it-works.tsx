@@ -2,7 +2,7 @@ import type { CraftNote } from "@/lib/craft";
 
 export function HowItWorks({ notes }: { notes: CraftNote[] }) {
   return (
-    <div className="mt-12">
+    <div className="mt-12 min-w-0">
       <h2 className="text-xl font-medium tracking-tight text-ink">How it works</h2>
       <div className="mt-4 border-y border-line">
         {notes.map((note) => (
@@ -11,10 +11,15 @@ export function HowItWorks({ notes }: { notes: CraftNote[] }) {
               <span className="text-base text-ink">{note.title}</span>
               <span className="font-mono text-sm text-faint transition-transform group-open:rotate-45">+</span>
             </summary>
-            <div className="max-w-3xl space-y-3 pb-5 text-sm leading-relaxed text-muted">
+            <div className="max-w-3xl min-w-0 space-y-3 pb-5 text-sm leading-relaxed text-muted">
               {note.body.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
               ))}
+              {note.code ? (
+                <pre className="overflow-x-auto whitespace-pre-wrap break-words rounded-xl border border-line bg-canvas/60 p-3 font-mono text-[11px] leading-relaxed text-ink">
+                  {note.code}
+                </pre>
+              ) : null}
             </div>
           </details>
         ))}
