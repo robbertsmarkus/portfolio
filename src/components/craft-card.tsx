@@ -6,6 +6,13 @@ import { ApprovalQueue } from "@/components/studies/approval-queue";
 import { EvalComparator } from "@/components/studies/eval-comparator";
 import { TimeTrackerClassifier } from "@/components/studies/timetracker-classifier";
 
+const washBySlug: Record<string, string> = {
+  "approval-queue": "wash-amber",
+  "eval-comparator": "wash-teal",
+  "agent-map-surface": "wash-slate",
+  "timetracker-classifier": "wash-plum",
+};
+
 const previews: Record<string, ComponentType<{ mode?: "mini" | "full" }>> = {
   "agent-map-surface": AgentMapSurface,
   "eval-comparator": EvalComparator,
@@ -17,12 +24,12 @@ export function CraftCard({ study }: { study: CraftStudy }) {
   const Preview = previews[study.slug];
 
   return (
-    <article className="glass-card flex h-full flex-col p-4 sm:p-5">
+    <article className={`glass-card wash ${washBySlug[study.slug] ?? ""} flex h-full flex-col p-4 sm:p-5`}>
       <div className="flex items-baseline justify-between gap-3">
         <p className="font-mono text-[11px] tabular-nums text-faint">{study.date}</p>
         <p className="text-right font-mono text-[10px] uppercase tracking-[0.12em] text-cobalt">{study.outcome}</p>
       </div>
-      <h3 className="mt-3 text-lg font-medium tracking-tight text-ink">
+      <h3 className="relative mt-3 font-serif text-2xl font-light tracking-[-0.02em] text-ink">
         <Link href={`/craft/${study.slug}`} className="hover:text-cobalt">
           {study.title}
         </Link>

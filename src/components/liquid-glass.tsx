@@ -52,9 +52,9 @@ void main() {
   float sheen = pow(smoothstep(0.32, 0.88, n), 2.0);
   float slab = smoothstep(-0.15, 0.35, p.x);
 
-  vec3 bg = mix(vec3(0.035, 0.039, 0.047), vec3(0.953, 0.949, 0.937), uLight);
-  vec3 cobalt = mix(vec3(0.45, 0.62, 0.92), vec3(0.18, 0.34, 0.66), uLight);
-  vec3 cyan = mix(vec3(0.48, 0.74, 0.8), vec3(0.2, 0.42, 0.5), uLight);
+  vec3 bg = mix(vec3(0.067, 0.075, 0.090), vec3(0.969, 0.953, 0.925), uLight);
+  vec3 cobalt = mix(vec3(0.220, 0.306, 0.408), vec3(0.55, 0.64, 0.72), uLight);
+  vec3 cyan = mix(vec3(0.114, 0.165, 0.227), vec3(0.72, 0.66, 0.56), uLight);
   vec3 glass = mix(bg, cobalt, (0.34 * band + 0.08 * n) * mix(0.45, 1.0, slab));
   glass = mix(glass, cyan, 0.16 * sheen * slab);
 

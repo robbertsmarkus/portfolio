@@ -47,10 +47,19 @@ export default async function CraftStudyPage({ params }: { params: Promise<{ slu
       <p className="section-kicker mt-6">
         {study.date} · {study.outcome}
       </p>
-      <h1 className="mt-3 max-w-3xl text-4xl font-medium tracking-[-0.03em] text-ink sm:text-5xl">{study.title}</h1>
+      <h1 className="mt-3 max-w-3xl font-serif text-4xl font-light tracking-[-0.03em] text-ink sm:text-5xl">{study.title}</h1>
       <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">{study.summary}</p>
       <p className="section-kicker mt-8">Try it</p>
-      <div className="glass-card mt-3 min-w-0 p-4 sm:p-6">
+      <div
+        className={`glass-card wash mt-3 min-w-0 p-4 sm:p-6 ${
+          {
+            "approval-queue": "wash-amber",
+            "eval-comparator": "wash-teal",
+            "agent-map-surface": "wash-slate",
+            "timetracker-classifier": "wash-plum",
+          }[study.slug] ?? ""
+        }`}
+      >
         <Sandbox mode="full" />
       </div>
       <HowItWorks notes={study.notes} />

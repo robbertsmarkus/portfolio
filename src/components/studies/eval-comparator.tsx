@@ -129,8 +129,8 @@ export function EvalComparator({ mode = "full" }: { mode?: "mini" | "full" }) {
           </span>
           <span className="font-mono tabular-nums">{progress}%</span>
         </div>
-        <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-line" aria-hidden="true">
-          <div className="h-full rounded-full bg-cobalt" style={{ width: `${progress}%` }} />
+        <div className="meter mt-1.5" aria-hidden="true">
+          <span className="is-cobalt" style={{ width: `${progress}%` }} />
         </div>
       </div>
       <dl className="grid grid-cols-2 gap-2 sm:grid-cols-3">
@@ -151,9 +151,9 @@ export function EvalComparator({ mode = "full" }: { mode?: "mini" | "full" }) {
                 {row.total === 0 ? "queued" : `${row.passed}/${row.total}`}
               </span>
             </div>
-            <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-line" aria-hidden="true">
-              <div className="h-full rounded-full bg-emerald" style={{ width: `${Math.round(row.passRate * 100)}%` }} />
-            </div>
+                <div className="meter mt-1.5" aria-hidden="true">
+                  <span style={{ width: `${Math.round(row.passRate * 100)}%` }} />
+                </div>
           </div>
         ))}
       </div>

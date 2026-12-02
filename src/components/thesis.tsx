@@ -37,9 +37,9 @@ export function Thesis() {
       <div className="mt-10 grid gap-4 lg:grid-cols-3">
         {claims.map((claim, index) => (
           <Reveal key={claim.index} delay={index * 0.05}>
-            <article className="glass-card flex h-full flex-col p-5">
+            <article className={`glass-card wash ${["wash-amber", "wash-teal", "wash-plum"][index]} flex h-full flex-col p-5`}>
               <p className="font-mono text-[11px] tracking-[0.16em] text-cobalt">{claim.index}</p>
-              <h3 className="mt-3 text-lg font-medium tracking-tight text-ink">{claim.title}</h3>
+              <h3 className="relative mt-3 font-serif text-xl font-light tracking-[-0.02em] text-ink">{claim.title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-muted">{claim.body}</p>
               <div className="mt-5 min-w-0 flex-1 rounded-2xl border border-line bg-canvas/35 p-3">{claim.artifact}</div>
             </article>

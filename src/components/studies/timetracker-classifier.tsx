@@ -111,6 +111,10 @@ export function TimeTrackerClassifier({ mode = "full" }: { mode?: "mini" | "full
               aria-label="How sure before we skip AI"
               onChange={(event) => setThreshold(Number(event.target.value))}
             />
+            <span className="mt-2 flex justify-between font-mono text-[10px] uppercase tracking-[0.14em] text-faint">
+              <span>More local</span>
+              <span>More review</span>
+            </span>
           </label>
           <label className="block min-w-0">
             <span className="flex items-baseline justify-between gap-3 text-sm text-ink">

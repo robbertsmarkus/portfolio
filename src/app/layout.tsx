@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Newsreader } from "next/font/google";
 import { cookies } from "next/headers";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
@@ -15,6 +15,13 @@ const geist = Geist({
 const geistMono = Geist_Mono({
   subsets: ["latin"],
   variable: "--font-geist-mono",
+  display: "swap",
+});
+
+const newsreader = Newsreader({
+  subsets: ["latin"],
+  weight: ["300", "400"],
+  variable: "--font-newsreader",
   display: "swap",
 });
 
@@ -55,7 +62,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   };
 
   return (
-    <html lang="en" data-theme={theme} className={`${geist.variable} ${geistMono.variable}`}>
+    <html lang="en" data-theme={theme} className={`${geist.variable} ${geistMono.variable} ${newsreader.variable}`}>
       <body className="font-sans antialiased">
         <SiteHeader />
         <main id="content">{children}</main>

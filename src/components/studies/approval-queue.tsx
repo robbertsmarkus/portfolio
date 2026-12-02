@@ -219,6 +219,10 @@ export function ApprovalQueue({ mode = "full" }: { mode?: "mini" | "full" }) {
                 setControls((prev) => ({ ...prev, thresholdUsd: Number(event.target.value) }))
               }
             />
+            <span className="mt-2 flex justify-between font-mono text-[10px] uppercase tracking-[0.14em] text-faint">
+              <span>Tighter</span>
+              <span>Wider</span>
+            </span>
           </label>
           <Toggle
             label="Require human sign-off"
