@@ -22,7 +22,7 @@ export const siteConfig = {
   github: "https://github.com/robbertsmarkus",
   linkedin: "https://linkedin.com/in/markusrobberts",
   location: "Nashville, TN",
-  availability: "Available for contract & fractional roles · Nashville, TN",
+  availability: "Available for roles · Nashville, TN",
   bookingFallback: BOOKING_FALLBACK,
   siteFallback: SITE_FALLBACK,
 } as const;

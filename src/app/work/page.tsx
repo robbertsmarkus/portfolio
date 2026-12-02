@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function WorkIndexPage() {
   return (
-    <div className="mx-auto max-w-6xl px-5 py-14 sm:py-20">
+    <div className="mx-auto max-w-6xl px-5 pb-14 pt-24 sm:pb-20 sm:pt-28">
       <SectionIntro
         kicker="Selected systems"
         title="Work"

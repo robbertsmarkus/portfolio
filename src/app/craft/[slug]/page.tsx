@@ -40,7 +40,7 @@ export default async function CraftStudyPage({ params }: { params: Promise<{ slu
   if (!Sandbox) notFound();
 
   return (
-    <article className="mx-auto min-w-0 max-w-6xl overflow-x-clip px-5 py-14 sm:py-20">
+    <article className="mx-auto min-w-0 max-w-6xl overflow-x-clip px-5 pb-14 pt-24 sm:pb-20 sm:pt-28">
       <Link href="/craft" className="text-sm text-cobalt">
         All examples
       </Link>
