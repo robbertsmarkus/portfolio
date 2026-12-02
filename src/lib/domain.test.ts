@@ -5,7 +5,7 @@ import { agentTrace } from "@/lib/agents";
 import sitemap from "@/app/sitemap";
 import { siteConfig, themeFromCookie } from "@/lib/config";
 import { activeCapsuleSegment, capsuleHighlightIndex, capsuleHomeHref, capsuleSegments, themeToggleLabel } from "@/lib/capsule";
-import { sheetPlacement } from "@/lib/sheets";
+import { heroPlacement } from "@/lib/sheets";
 import { fixtures } from "@/lib/classifier";
 import { adjacentCraft, craftFilters, craftStudies, filterCraft, getCraft } from "@/lib/craft";
 import { evalCases, summarize } from "@/lib/evals";
@@ -60,25 +60,36 @@ describe("capsule navigation", () => {
   });
 });
 
-describe("stacked sheets", () => {
-  it("pins the hero and lets every content sheet scroll in flow", () => {
-    expect(sheetPlacement("hero", false)).toEqual({ position: "sticky", top: "0px" });
-    expect(sheetPlacement("hero", true)).toEqual({ position: "relative", top: "auto" });
-    expect(sheetPlacement("content", false)).toEqual({ position: "relative", top: "auto" });
-    expect(sheetPlacement("content", true)).toEqual({ position: "relative", top: "auto" });
+describe("hero reveal", () => {
+  it("pins only the hero unless motion is reduced", () => {
+    expect(heroPlacement(false)).toEqual({ position: "sticky", top: "0px" });
+    expect(heroPlacement(true)).toEqual({ position: "relative", top: "auto" });
   });
 
-  it("keeps a modest lip overlap and does not dim the sheet being read", () => {
+  it("keeps one rounded overview sheet and flat bands below it", () => {
     const css = readFileSync(path.join(process.cwd(), "src/app/globals.css"), "utf8");
+    const page = readFileSync(path.join(process.cwd(), "src/app/page.tsx"), "utf8");
     const stack = readFileSync(path.join(process.cwd(), "src/components/sheet-stack.tsx"), "utf8");
-    expect(css).toContain("margin-top: -2rem;");
-    expect(css).toContain("margin-top: -2.5rem;");
-    expect(css).not.toContain("margin-top: -3rem;");
-    expect(css).toContain("padding-bottom: 6rem;");
-    expect(css).toContain("padding-bottom: 8rem;");
-    expect(stack).toContain("sheetPlacement");
+    expect(page).toContain("band-overview");
+    expect(page).toContain("band-impact");
+    expect(page).toContain("band-work");
+    expect(page).toContain("band-close");
+    expect(page).not.toContain("data-sheet");
+    expect(page).not.toContain("sheet-2");
+    expect(page).not.toContain("sheet-3");
+    expect(page).not.toContain("sheet-4");
+    expect(css).toContain(".band-overview");
+    expect(css).toContain("border-top-left-radius: 32px;");
+    expect(css).toContain("#f7f3ec");
+    expect(css).toContain("#14171c");
+    expect(css).toContain("#111317");
+    expect(css).not.toContain(".sheet-2");
+    expect(css).not.toContain(".sheet-3");
+    expect(css).not.toContain(".sheet-4");
+    expect(stack).toContain("heroPlacement");
+    expect(stack).toContain(".hero-layer");
+    expect(stack).not.toContain("[data-sheet]");
     expect(stack).not.toContain("scale(");
-    expect(stack).not.toContain("sheetStickyTop");
   });
 });
 
@@ -143,7 +154,7 @@ describe("homepage narrative", () => {
     "src/lib/home.ts",
   ];
 
-  it("keeps five sheets and links each example to a real route", () => {
+  it("keeps the homepage sections and links each example to a real route", () => {
     expect(homeProof).toHaveLength(3);
     expect(homeImpact).toHaveLength(4);
     expect(homeFlagships.map((item) => item.href)).toEqual([

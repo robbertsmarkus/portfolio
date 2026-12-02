@@ -417,76 +417,164 @@ html[data-theme="light"] .hero-atmosphere {
   }
 }
 
-.sheet {
+.home-flow {
   position: relative;
-  top: auto;
   z-index: 10;
   margin-top: -2rem;
-  /* 96px under the copy. The next lip overlaps 32px, so text stays clear of the rounded edge. */
-  padding-bottom: 6rem;
+}
+
+.band-overview {
   border-top: 1px solid var(--line);
   border-top-left-radius: 32px;
   border-top-right-radius: 32px;
-  background: var(--sheet, var(--canvas));
+  background: #f7f3ec;
   box-shadow:
     0 -18px 50px rgba(0, 0, 0, 0.08),
     inset 0 1px 0 rgba(255, 255, 255, 0.7);
 }
 
-.sheet-1 {
-  --sheet: #f7f3ec;
-}
-
-.sheet-2 {
-  --sheet: #f3eee5;
-}
-
-.sheet-3 {
-  --sheet: #efe9de;
-}
-
-.sheet-4 {
-  --sheet: #f6f0e6;
-  margin-bottom: 0;
-  padding-bottom: 3rem;
-}
-
-html[data-theme="dark"] .sheet {
+html[data-theme="dark"] .band-overview {
+  background: #14171c;
   box-shadow:
     0 -24px 60px rgba(0, 0, 0, 0.45),
     inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 
-html[data-theme="dark"] .sheet-1 {
-  --sheet: #14171c;
+.band-impact {
+  position: relative;
+  isolation: isolate;
+  --ink: #f6f1e8;
+  --muted: #ddd6ca;
+  --faint: #c9c2b6;
+  --cobalt: #d7e6f4;
+  background: #1c2633;
+  color: #f6f1e8;
 }
 
-html[data-theme="dark"] .sheet-2 {
-  --sheet: #171b21;
+.band-impact::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(72% 58% at 88% -8%, rgba(198, 214, 228, 0.34), transparent 62%),
+    radial-gradient(46% 42% at 0% 108%, rgba(92, 118, 140, 0.32), transparent 68%),
+    url("/textures/slate-atmosphere.svg");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: auto, auto, cover;
 }
 
-html[data-theme="dark"] .sheet-3 {
-  --sheet: #1b1f26;
+.band-impact > * {
+  position: relative;
+  z-index: 1;
 }
 
-html[data-theme="dark"] .sheet-4 {
-  --sheet: #15191f;
+.band-impact .text-ink,
+.band-impact h2,
+.band-impact h3 {
+  color: #f6f1e8;
 }
 
-@media (min-width: 640px) {
-  .sheet {
-    /* 128px under the copy. From 768px the next lip overlaps 40px. */
-    padding-bottom: 8rem;
-  }
+.band-impact .text-muted,
+.band-impact p {
+  color: #ddd6ca;
+}
 
-  .sheet-4 {
-    padding-bottom: 4rem;
-  }
+.band-impact .section-kicker {
+  color: #c9c2b6;
+}
+
+.band-impact .glass-card {
+  background: rgba(255, 252, 248, 0.07);
+  border-color: rgba(255, 255, 255, 0.16);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(14px);
+}
+
+.band-impact .wash-amber { --wash: #c9844e; }
+.band-impact .wash-teal { --wash: #3d8f86; }
+.band-impact .wash-slate { --wash: #6d93b8; }
+.band-impact .wash-plum { --wash: #8a6aa3; }
+
+html[data-theme="light"] .band-impact .wash::before,
+html[data-theme="dark"] .band-impact .wash::before {
+  opacity: 0.72;
+}
+
+html[data-theme="dark"] .band-impact {
+  background: #0d141c;
+}
+
+html[data-theme="dark"] .band-impact::before {
+  background:
+    radial-gradient(70% 56% at 86% -10%, rgba(150, 176, 204, 0.22), transparent 64%),
+    radial-gradient(44% 40% at 4% 108%, rgba(40, 64, 86, 0.55), transparent 70%),
+    url("/textures/slate-atmosphere.svg");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: auto, auto, cover;
+}
+
+.band-work {
+  border-top: 1px solid var(--line);
+  background: #f7f3ec;
+}
+
+html[data-theme="dark"] .band-work {
+  background: #111317;
+}
+
+.band-work .glass-card {
+  box-shadow:
+    inset 0 1px 0 var(--sheen),
+    0 2px 6px rgba(28, 25, 22, 0.04),
+    0 16px 36px rgba(28, 25, 22, 0.07);
+}
+
+html[data-theme="dark"] .band-work .glass-card {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 16px 36px rgba(0, 0, 0, 0.32);
+}
+
+.band-close {
+  position: relative;
+  isolation: isolate;
+  background: #f3eee6;
+}
+
+.band-close::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(62% 78% at 84% 8%, rgba(176, 194, 210, 0.5), transparent 68%),
+    radial-gradient(48% 56% at 8% 96%, rgba(214, 196, 172, 0.48), transparent 70%);
+}
+
+.band-close > * {
+  position: relative;
+  z-index: 1;
+}
+
+html[data-theme="dark"] .band-close {
+  background: #12161c;
+}
+
+html[data-theme="dark"] .band-close::before {
+  background:
+    radial-gradient(62% 78% at 82% 10%, rgba(56, 78, 104, 0.62), transparent 68%),
+    radial-gradient(46% 52% at 10% 94%, rgba(214, 196, 172, 0.12), transparent 70%);
 }
 
 @media (min-width: 768px) {
-  .sheet {
+  .home-flow {
     margin-top: -2.5rem;
+  }
+
+  .band-overview {
     border-top-left-radius: 44px;
     border-top-right-radius: 44px;
   }
