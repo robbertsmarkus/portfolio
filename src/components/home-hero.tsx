@@ -4,7 +4,7 @@ import { LiquidGlass } from "@/components/liquid-glass";
 export function HomeHero() {
   return (
     <section data-sheet className="hero-layer">
-      <div data-sheet-face className="relative isolate overflow-hidden pb-24 pt-14 sm:pb-32 sm:pt-20">
+      <div data-sheet-face className="relative isolate overflow-hidden pb-24 pt-6 sm:pb-32 sm:pt-10">
         <LiquidGlass />
         <div className="hero-atmosphere pointer-events-none absolute inset-0" />
         <div className="hero-scrim pointer-events-none absolute inset-0" />

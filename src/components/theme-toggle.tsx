@@ -23,20 +23,3 @@ export function useTheme(): ThemeName {
   return theme;
 }
 
-export function ThemeToggle() {
-  function toggle() {
-    toggleTheme();
-  }
-
-  return (
-    <button
-      type="button"
-      onClick={toggle}
-      className="nav-link font-medium"
-      aria-label="Toggle color theme"
-    >
-      <span className="only-dark">Light</span>
-      <span className="only-light">Dark</span>
-    </button>
-  );
-}

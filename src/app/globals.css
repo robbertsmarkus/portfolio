@@ -446,16 +446,6 @@ html[data-theme="dark"] .sheet-4 {
   transform-origin: center top;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .dock-item {
-    transition: transform 160ms ease;
-  }
-
-  .dock-item:hover,
-  .dock-item:focus-visible {
-    transform: translateY(-4px) scale(1.06);
-  }
-}
 
 @media (min-width: 768px) {
   .sheet {

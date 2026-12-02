@@ -3,9 +3,8 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { agentTrace } from "@/lib/agents";
 import sitemap from "@/app/sitemap";
-import robots from "@/app/robots";
 import { siteConfig, themeFromCookie } from "@/lib/config";
-import { navLabPath, navLabRobots } from "@/lib/nav-lab";
+import { activeCapsuleSegment, capsuleHighlightIndex, capsuleHomeHref, themeToggleLabel } from "@/lib/capsule";
 import { fixtures } from "@/lib/classifier";
 import { adjacentCraft, craftFilters, craftStudies, filterCraft, getCraft } from "@/lib/craft";
 import { evalCases, summarize } from "@/lib/evals";
@@ -39,15 +38,21 @@ describe("site config", () => {
   });
 });
 
-describe("nav lab visibility", () => {
-  it("stays out of the index and the sitemap", () => {
-    expect(navLabPath).toBe("/nav-lab");
-    expect(navLabRobots.index).toBe(false);
+describe("capsule navigation", () => {
+  it("marks the active route and keeps home one click away", () => {
+    expect(capsuleHomeHref).toBe("/");
+    expect(activeCapsuleSegment("/")).toBeNull();
+    expect(capsuleHighlightIndex("/")).toBeNull();
+    expect(activeCapsuleSegment("/craft")).toBe("craft");
+    expect(activeCapsuleSegment("/craft/approval-queue")).toBe("craft");
+    expect(capsuleHighlightIndex("/craft/eval-comparator")).toBe(0);
+    expect(activeCapsuleSegment("/work")).toBe("work");
+    expect(activeCapsuleSegment("/work/timetracker")).toBe("work");
+    expect(capsuleHighlightIndex("/work/agent-map")).toBe(1);
+    expect(themeToggleLabel("light")).toBe("Switch to dark");
+    expect(themeToggleLabel("dark")).toBe("Switch to light");
     const urls = sitemap().map((entry) => entry.url);
-    expect(urls.some((url) => url.includes(navLabPath))).toBe(false);
-    const rules = robots().rules;
-    const rule = Array.isArray(rules) ? rules[0] : rules;
-    expect(rule?.disallow).toBe(navLabPath);
+    expect(urls.some((url) => url.includes("/nav-lab"))).toBe(false);
   });
 });
 

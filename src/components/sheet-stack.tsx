@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, type ReactNode } from "react";
 
-const HEADER = 56;
+const HEADER = 64;
 
 export function SheetStack({ children }: { children: ReactNode }) {
   const rootRef = useRef<HTMLDivElement>(null);

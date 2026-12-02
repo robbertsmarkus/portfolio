@@ -3,7 +3,7 @@ import { siteConfig } from "@/lib/config";
 
 export default function robots(): MetadataRoute.Robots {
   return {
-    rules: { userAgent: "*", allow: "/", disallow: "/nav-lab" },
+    rules: { userAgent: "*", allow: "/" },
     sitemap: new URL("/sitemap.xml", siteConfig.url).toString(),
   };
 }
