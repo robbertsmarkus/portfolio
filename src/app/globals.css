@@ -405,15 +405,24 @@ html[data-theme="light"] .hero-atmosphere {
 }
 
 .hero-layer {
-  position: relative;
+  position: sticky;
+  top: 0;
   z-index: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-layer {
+    position: relative;
+    top: auto;
+  }
 }
 
 .sheet {
   position: relative;
+  top: auto;
   z-index: 10;
-  margin-top: -2.5rem;
-  /* 96px, so about 56px stays visible once the next sheet overlaps by 40px. */
+  margin-top: -2rem;
+  /* 96px under the copy. The next lip overlaps 32px, so text stays clear of the rounded edge. */
   padding-bottom: 6rem;
   border-top: 1px solid var(--line);
   border-top-left-radius: 32px;
@@ -464,14 +473,9 @@ html[data-theme="dark"] .sheet-4 {
   --sheet: #15191f;
 }
 
-[data-sheet-face] {
-  transform-origin: center top;
-}
-
-
 @media (min-width: 640px) {
   .sheet {
-    /* 128px, so about 80px stays visible once the next sheet overlaps by 48px. */
+    /* 128px under the copy. From 768px the next lip overlaps 40px. */
     padding-bottom: 8rem;
   }
 
@@ -482,7 +486,7 @@ html[data-theme="dark"] .sheet-4 {
 
 @media (min-width: 768px) {
   .sheet {
-    margin-top: -3rem;
+    margin-top: -2.5rem;
     border-top-left-radius: 44px;
     border-top-right-radius: 44px;
   }

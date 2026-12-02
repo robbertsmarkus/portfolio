@@ -5,7 +5,7 @@ import { agentTrace } from "@/lib/agents";
 import sitemap from "@/app/sitemap";
 import { siteConfig, themeFromCookie } from "@/lib/config";
 import { activeCapsuleSegment, capsuleHighlightIndex, capsuleHomeHref, capsuleSegments, themeToggleLabel } from "@/lib/capsule";
-import { sheetStickyTop } from "@/lib/sheets";
+import { sheetPlacement } from "@/lib/sheets";
 import { fixtures } from "@/lib/classifier";
 import { adjacentCraft, craftFilters, craftStudies, filterCraft, getCraft } from "@/lib/craft";
 import { evalCases, summarize } from "@/lib/evals";
@@ -61,12 +61,24 @@ describe("capsule navigation", () => {
 });
 
 describe("stacked sheets", () => {
-  it("sticks a sheet only after its bottom reaches the viewport", () => {
-    expect(sheetStickyTop(0, 700, 900)).toBe(0);
-    expect(sheetStickyTop(0, 1400, 900)).toBe(-500);
-    expect(sheetStickyTop(3, 1600, 900)).toBe(-700);
-    expect(sheetStickyTop(4, 420, 900)).toBe(480);
-    expect(sheetStickyTop(1, 900, 900)).toBe(0);
+  it("pins the hero and lets every content sheet scroll in flow", () => {
+    expect(sheetPlacement("hero", false)).toEqual({ position: "sticky", top: "0px" });
+    expect(sheetPlacement("hero", true)).toEqual({ position: "relative", top: "auto" });
+    expect(sheetPlacement("content", false)).toEqual({ position: "relative", top: "auto" });
+    expect(sheetPlacement("content", true)).toEqual({ position: "relative", top: "auto" });
+  });
+
+  it("keeps a modest lip overlap and does not dim the sheet being read", () => {
+    const css = readFileSync(path.join(process.cwd(), "src/app/globals.css"), "utf8");
+    const stack = readFileSync(path.join(process.cwd(), "src/components/sheet-stack.tsx"), "utf8");
+    expect(css).toContain("margin-top: -2rem;");
+    expect(css).toContain("margin-top: -2.5rem;");
+    expect(css).not.toContain("margin-top: -3rem;");
+    expect(css).toContain("padding-bottom: 6rem;");
+    expect(css).toContain("padding-bottom: 8rem;");
+    expect(stack).toContain("sheetPlacement");
+    expect(stack).not.toContain("scale(");
+    expect(stack).not.toContain("sheetStickyTop");
   });
 });
 
